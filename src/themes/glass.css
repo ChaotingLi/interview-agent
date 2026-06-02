@@ -1,0 +1,332 @@
+/* ===== Liquid Glass Theme ===== */
+/* 在 main.tsx 中注释掉 import + body.classList 即回滚 GitHub 风格 */
+
+body.glass {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  background-attachment: fixed;
+  color: #e8e6e3;
+}
+
+body.glass ::-webkit-scrollbar { width: 6px; }
+body.glass ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+body.glass ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+
+/* --- Login --- */
+body.glass .login-page {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+}
+body.glass .login-container {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+body.glass .login-header h1 { color: #fff; }
+body.glass .login-header p { color: rgba(255, 255, 255, 0.6); }
+body.glass .login-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #fff;
+  padding: 10px 16px;
+}
+body.glass .login-input:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.1);
+}
+body.glass .login-input::placeholder { color: rgba(255, 255, 255, 0.35); }
+body.glass .login-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 12px;
+  padding: 10px;
+}
+body.glass .login-btn:hover:not(:disabled) { background: linear-gradient(135deg, #7c93f0, #8b5fbf); }
+body.glass .login-toggle { color: rgba(255, 255, 255, 0.6); }
+body.glass .login-toggle:hover { color: rgba(255, 255, 255, 0.9); }
+body.glass .login-error {
+  background: rgba(207, 34, 46, 0.15);
+  border: 1px solid rgba(207, 34, 46, 0.3);
+}
+
+/* --- Interview Page --- */
+body.glass .interview-page {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  background-attachment: fixed;
+}
+body.glass .header {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+body.glass .start-panel,
+body.glass .answering-panel,
+body.glass .result-panel,
+body.glass .scoring-panel,
+body.glass .all-learned-panel {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+body.glass .category-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+body.glass .category-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+body.glass .category-btn.selected {
+  background: rgba(102, 126, 234, 0.2);
+  border-color: rgba(102, 126, 234, 0.4);
+}
+body.glass .cat-name { color: rgba(255, 255, 255, 0.9); }
+body.glass .cat-count { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.6); }
+body.glass .cat-progress { background: rgba(255, 255, 255, 0.1); }
+body.glass .cat-progress-bar { background: linear-gradient(90deg, #667eea, #764ba2); }
+body.glass .cat-progress-text { color: rgba(255, 255, 255, 0.5); }
+body.glass .cat-reset { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.5); }
+body.glass .cat-reset:hover { color: #ff6b6b; background: rgba(255, 100, 100, 0.2); }
+
+body.glass .role-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+body.glass .role-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+body.glass .role-btn.selected {
+  background: rgba(102, 126, 234, 0.2);
+  border-color: rgba(102, 126, 234, 0.4);
+}
+body.glass .role-name { color: rgba(255, 255, 255, 0.9); }
+body.glass .role-desc { color: rgba(255, 255, 255, 0.5); }
+
+body.glass .question-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+body.glass .question-label { color: rgba(255, 255, 255, 0.5); }
+body.glass .question-text { color: #fff; }
+body.glass .question-desc { color: rgba(255, 255, 255, 0.65); }
+body.glass .keywords-hint { color: rgba(255, 255, 255, 0.45); }
+
+body.glass .answer-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #fff;
+}
+body.glass .answer-input:focus {
+  border-color: rgba(102, 126, 234, 0.4);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+body.glass .answer-label { color: rgba(255, 255, 255, 0.8); }
+body.glass .answer-input::placeholder { color: rgba(255, 255, 255, 0.35); }
+
+body.glass .mode-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+body.glass .mode-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+body.glass .mode-name { color: rgba(255, 255, 255, 0.9); }
+body.glass .mode-desc { color: rgba(255, 255, 255, 0.5); }
+body.glass .favorites-mode-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  color: rgba(255, 255, 255, 0.9);
+}
+body.glass .favorites-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 200, 0, 0.3);
+}
+
+/* Score */
+body.glass .total-score {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+body.glass .score-bar { background: rgba(255, 255, 255, 0.1); }
+body.glass .score-fill { background: linear-gradient(90deg, #667eea, #764ba2); }
+body.glass .feedback {
+  background: rgba(102, 126, 234, 0.15);
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  color: rgba(255, 255, 255, 0.8);
+}
+body.glass .score-item span:first-child { color: rgba(255, 255, 255, 0.5); }
+body.glass .score-item span:last-child { color: rgba(255, 255, 255, 0.9); }
+
+body.glass .your-answer, body.glass .reference-answer {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+body.glass .your-answer h3, body.glass .reference-answer h3 { color: rgba(255, 255, 255, 0.8); }
+body.glass .your-answer p, body.glass .reference-answer p { color: rgba(255, 255, 255, 0.6); }
+
+/* Buttons */
+body.glass .back-btn, body.glass .skip-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+}
+body.glass .back-btn:hover, body.glass .skip-btn:hover { background: rgba(255, 255, 255, 0.15); }
+body.glass .submit-btn, body.glass .show-answer-btn, body.glass .next-btn,
+body.glass .profile-pw-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 12px;
+}
+body.glass .submit-btn:hover:not(:disabled), body.glass .show-answer-btn:hover,
+body.glass .next-btn:hover, body.glass .profile-pw-btn:hover {
+  background: linear-gradient(135deg, #7c93f0, #8b5fbf);
+}
+body.glass .mic-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+}
+body.glass .mic-btn:hover { background: rgba(255, 255, 255, 0.15); }
+body.glass .mic-btn.listening { background: #cf222e; color: #fff; }
+
+/* Answer content */
+body.glass .answer-para { color: rgba(255, 255, 255, 0.75); }
+body.glass .code-block {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+body.glass .code-block, body.glass .code-block code { color: #c9d1d9; }
+body.glass .code-block::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); }
+body.glass .code-block::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); }
+body.glass .answer-card {
+  background: rgba(102, 126, 234, 0.1);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: 12px;
+}
+body.glass .answer-card .answer-label { color: rgba(255, 255, 255, 0.7); }
+
+/* Home page */
+body.glass .home-page { background: transparent; }
+body.glass .home-header { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(16px); }
+body.glass .home-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+body.glass .home-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+body.glass .home-card-title { color: #fff; }
+body.glass .home-card-desc { color: rgba(255, 255, 255, 0.55); }
+body.glass .home-profile-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+}
+body.glass .home-profile-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Profile page */
+body.glass .profile-page { background: transparent; }
+body.glass .profile-header { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(16px); }
+body.glass .profile-section {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+body.glass .profile-section h2 { color: #fff; }
+body.glass .profile-menu-btn {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+body.glass .profile-menu-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+body.glass .profile-menu-title { color: #fff; }
+body.glass .profile-menu-desc { color: rgba(255, 255, 255, 0.5); }
+body.glass .profile-menu-arrow { color: rgba(255, 255, 255, 0.3); }
+body.glass .profile-fav-group {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+body.glass .profile-fav-group:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+body.glass .profile-fav-cat { color: rgba(255, 255, 255, 0.85); }
+body.glass .profile-fav-count { color: rgba(255, 255, 255, 0.5); }
+body.glass .profile-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  color: #fff;
+}
+body.glass .profile-input:focus {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+body.glass .profile-input::placeholder { color: rgba(255, 255, 255, 0.35); }
+body.glass .profile-empty { color: rgba(255, 255, 255, 0.5); }
+body.glass .fav-question-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+body.glass .fav-question-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+body.glass .fav-q-title { color: rgba(255, 255, 255, 0.9); }
+body.glass .fav-q-tags { color: rgba(255, 255, 255, 0.45); }
+
+/* Headings / text */
+body.glass .category-select h3,
+body.glass .score-card h2 { color: rgba(255, 255, 255, 0.9); }
+body.glass .category-select .subtitle { color: rgba(255, 255, 255, 0.5); }
+body.glass .all-learned-panel h2 { color: #fff; }
+body.glass .all-learned-panel p { color: rgba(255, 255, 255, 0.6); }
+body.glass .all-learned-reset-btn { background: linear-gradient(135deg, #667eea, #764ba2); border: none; }
+body.glass .all-learned-back-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.8);
+}
+body.glass .loading { color: rgba(255, 255, 255, 0.6); }
+body.glass .no-mic { color: rgba(255, 255, 255, 0.4); }
+body.glass .header-reset-btn { color: rgba(255, 255, 255, 0.6); }
+body.glass .header-reset-btn:hover { background: rgba(255, 100, 100, 0.3); }

@@ -1,0 +1,14 @@
+{
+  "total_categories": 2,
+  "total_questions": 119,
+  "categories": [
+    [
+      "LeetCode Hot 100",
+      100
+    ],
+    [
+      "LeetCode非hot100",
+      19
+    ]
+  ]
+}

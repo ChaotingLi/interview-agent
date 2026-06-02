@@ -1,0 +1,14 @@
+{
+  "total_categories": 2,
+  "total_questions": 117,
+  "categories": [
+    [
+      "Kubernetes",
+      75
+    ],
+    [
+      "K8s高频面试题(腾讯云)",
+      42
+    ]
+  ]
+}

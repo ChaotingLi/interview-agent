@@ -1,0 +1,407 @@
+{
+  "category": "Spring",
+  "category_key": "spring",
+  "url": "http://javabetter.cn/sidebar/sanfene/spring.html",
+  "count": 41,
+  "questions": [
+    {
+      "question": "Spring是什么？",
+      "answer": "Spring 是一个 Java 后端开发框架，其最核心的作用是帮我们管理 Java 对象。\n\n其最重要的特性就是 IoC，也就是控制反转。以前我们要使用一个对象时，都要自己先 new 出来。但有了 Spring 之后，我们只需要告诉 Spring 我们需要什么对象，它就会自动帮我们创建好并注入到 Spring 容器当中。\n\n比如我在一个 Service 类里需要用到 Dao 对象，只需要加个@Autowired注解，Spring 就会自动把 Dao 对象注入到 Spring 容器当中，这样就不需要我们手动去管理这些对象之间的依赖关系了。\n\n另外，Spring 还提供了 AOP，也就是面向切面编程，在我们需要做一些通用功能的时候特别有用，比如说日志记录、权限校验、事务管理这些，我们不用在每个方法里都写重复的代码，直接用 AOP 就能统一处理。\n\nSpring 的生态也特别丰富，像 Spring Boot 能让我们快速搭建项目，Spring MVC 能帮我们处理 web 请求，Spring Data 能帮我们简化数据库操作，Spring Cloud 能帮我们做微服务架构等等。",
+      "keywords": [
+        "事务",
+        "Spring",
+        "IoC",
+        "AOP"
+      ]
+    },
+    {
+      "question": "Spring有哪些模块呢？",
+      "answer": "我按照平时工作/学习中接触的频率来说一下。\n\n首先是 Spring Core 模块，这是整个 Spring 框架的基础，包含了 IoC 容器和依赖注入等核心功能。还有 Spring Beans 模块，负责 Bean 的配置和管理。这两个模块基本上是其他所有模块的基础，不管用 Spring 的哪个功能都会用到。\n\n然后是 Spring Context 上下文模块，它在 Core 的基础上提供了更多企业级的功能，比如国际化、事件传播、资源加载这些。ApplicationContext 就是在这个模块里面的。\n\nSpring AOP 模块提供了面向切面编程的支持，我们用的@Transactional、自定义切面这些都是基于这个模块。\n\nWeb 开发方面，Spring Web 模块提供了基础的 Web 功能，Spring WebMVC 就是我们常用的 MVC 框架，用来处理 HTTP 请求和响应。现在还有 Spring WebFlux，支持响应式编程。\n\n比如说技术派项目中，GlobalExceptionHandler类就使用了@RestControllerAdvice来实现统一的异常处理。\n\n数据访问方面，Spring JDBC 简化了 JDBC 的使用，在技术派项目中，我们就JdbcTemplate来检查表是否存在、执行数据库初始化脚本。\n\nSpring ORM 提供了对 MyBatis-Plus 等 ORM 框架的集成支持。在技术派项目中，我们就用了@TableName、@TableField等注解进行对象关系映射，通过继承 BaseMapper 来获取通用的 CRUD 能力。\n\nSpring Test 模块提供了测试支持，可以很方便地进行单元测试和集成测试。我们写测试用例的时候经常用@SpringBootTest这些注解。比如说在技术派项目中，我们就用@SpringBootTest注解来加载 Spring 上下文，进行集成测试。\n\n还有一些其他的模块，比如 Spring Security 负责安全认证，Spring Batch 处理批处理任务等等。\n\n现在我们基本都是用 Spring Boot 来开发，它把这些模块都整合好了，用起来更方便。",
+      "keywords": [
+        "继承",
+        "Spring",
+        "IoC",
+        "AOP",
+        "Bean",
+        "HTTP"
+      ]
+    },
+    {
+      "question": "Spring有哪些常用注解呢？",
+      "answer": "Spring 的注解挺多的，我按照不同的功能分类来说一下平时用得最多的那些。\n\n首先是 Bean 管理相关的注解。@Component是最基础的，用来标识一个类是 Spring 组件。像@Service、@Repository、@Controller这些都是@Component的特化版本，分别用在服务层、数据访问层和控制器层。\n\n依赖注入方面，@Autowired是用得最多的，可以标注在字段、setter 方法或者构造方法上。@Qualifier在有多个同类型 Bean 的时候用来指定具体注入哪一个。@Resource和@Autowired功能差不多，不过它是按名称注入的。\n\n配置相关的注解也很常用。@Configuration标识配置类，@Bean用来定义 Bean，@Value用来注入配置文件中的属性值。我们项目里的数据库连接信息、Redis 配置这些都是用@Value来注入的。@PropertySource用来指定配置文件的位置。\n\nWeb 开发的注解就更多了。@RestController相当于@Controller加@ResponseBody，用来做 RESTful 接口。\n\n@RequestMapping及其变体@GetMapping、@PostMapping、@PutMapping、@DeleteMapping用来映射 HTTP 请求。@PathVariable获取路径参数，@RequestParam获取请求参数，@RequestBody接收 JSON 数据。\n\nAOP 相关的注解，@Aspect定义切面，@Pointcut定义切点，@Before、@After、@Around这些定义通知类型。\n\n不过我们用得最多的还是@Transactional，基本上 Service 层需要保证事务原子性的方法都会加上这个注解。\n\n生命周期相关的，@PostConstruct在 Bean 初始化后执行，@PreDestroy在 Bean 销毁前执行。测试的时候@SpringBootTest也经常用到。\n\n还有一些 Spring Boot 特有的注解，比如@SpringBootApplication这个启动类注解，@ConditionalOnProperty做条件装配，@EnableAutoConfiguration开启自动配置等等。",
+      "keywords": [
+        "接口",
+        "事务",
+        "Redis",
+        "Spring",
+        "AOP",
+        "Bean",
+        "HTTP"
+      ]
+    },
+    {
+      "question": "Spring用了哪些设计模式？",
+      "answer": "Spring 框架里面确实用了很多设计模式，我从平时工作中能观察到的几个来说说。\n\n首先是工厂模式，这个在 Spring 里用得非常多。BeanFactory 就是一个典型的工厂，它负责创建和管理所有的 Bean 对象。我们平时用的 ApplicationContext 其实也是 BeanFactory 的一个实现。当我们通过@Autowired获取一个 Bean 的时候，底层就是通过工厂模式来创建和获取对象的。\n\n单例模式也是 Spring 的默认行为。默认情况下，Spring 容器中的 Bean 都是单例的，整个应用中只会有一个实例。这样可以节省内存，提高性能。当然我们也可以通过@Scope注解来改变 Bean 的作用域，比如设置为 prototype 就是每次获取都创建新实例。\n\n代理模式在 AOP 中用得特别多。Spring AOP 的底层实现就是基于动态代理的，对于实现了接口的类用 JDK 动态代理，没有实现接口的类用 CGLIB 代理。比如我们用@Transactional注解的时候，Spring 会为我们的类创建一个代理对象，在方法执行前后添加事务处理逻辑。\n\n模板方法模式在 Spring 里也很常见，比如 JdbcTemplate。它定义了数据库操作的基本流程：获取连接、执行 SQL、处理结果、关闭连接，但是具体的 SQL 语句和结果处理逻辑由我们来实现。\n\n观察者模式在 Spring 的事件机制中有所体现。我们可以通过 ApplicationEvent 和 ApplicationListener 来实现事件的发布和监听。比如用户注册成功后，我们可以发布一个用户注册事件，然后有多个监听器来处理后续的业务逻辑，比如发送邮件、记录日志等。\n\n这些设计模式的应用让 Spring 框架既灵活又强大，也让我在实际的开发中学到很多经典的设计思想。",
+      "keywords": [
+        "JDK",
+        "接口",
+        "事务",
+        "Spring",
+        "AOP",
+        "Bean"
+      ]
+    },
+    {
+      "question": "Spring容器和Web容器之间的区别知道吗？（补充）",
+      "answer": "首先从概念上来说，Spring 容器是一个 IoC 容器，主要负责管理 Java 对象的生命周期和依赖关系。而 Web 容器，比如 Tomcat、Jetty 这些，是用来运行 Web 应用的容器，负责处理 HTTP 请求和响应，管理 Servlet 的生命周期。\n\n从功能上看，Spring 容器专注于业务逻辑层面的对象管理，比如我们的 Service、Dao、Controller 这些 Bean 都是由 Spring 容器来创建和管理的。而 Web 容器主要处理网络通信，比如接收 HTTP 请求、解析请求参数、调用相应的 Servlet，然后把响应返回给客户端。\n\n在实际项目中，这两个容器是相辅相成的。我们的 Web 项目部署在 Tomcat 上的时候，Tomcat 会负责接收 HTTP 请求，然后把请求交给 DispatcherServlet 处理，而 DispatcherServlet 又会去 Spring 容器中查找相应的 Controller 来处理业务逻辑。\n\n还有一个重要的区别是生命周期。Web 容器的生命周期跟 Web 应用程序的部署和卸载相关，而 Spring 容器的生命周期是在 Web 应用启动的时候初始化，应用关闭的时候销毁。\n\n现在我们都用 Spring Boot 了，Spring Boot 内置了 Tomcat，把 Web 容器和 Spring 容器都整合在一起了，我们只需要运行一个 jar 包就可以了。",
+      "keywords": [
+        "Spring",
+        "IoC",
+        "Bean",
+        "HTTP"
+      ]
+    },
+    {
+      "question": "你是怎么理解Bean的？",
+      "answer": "在我看来，Bean 本质上就是由 Spring 容器管理的 Java 对象，但它和普通的 Java 对象有很大区别。普通的 Java 对象我们是通过 new 关键字创建的。而 Bean 是交给 Spring 容器来管理的，从创建到销毁都由容器负责。\n\n从实际使用的角度来说，我们项目里的 Service、Dao、Controller 这些都是 Bean。比如 UserService 被标注了@Service注解，它就成了一个 Bean，Spring 会自动创建它的实例，管理它的依赖关系，当其他地方需要用到 UserService 的时候，Spring 就会把这个实例注入进去。\n\n这种依赖注入的方式让对象之间的关系变得松耦合。\n\nSpring 提供了多种 Bean 的配置方式，基于注解的方式是最常用的。\n\n基于 XML 配置的方式在 Spring Boot 项目中已经不怎么用了。Java 配置类的方式则可以用来解决一些比较复杂的场景，比如说主从数据源，我们可以用@Primary注解标注主数据源，用@Qualifier来指定备用数据源。\n\n那在使用的时候，当我们直接用@Autowired注解注入 DataSource 时，Spring 默认会使用 HikariDataSource；当加上@Qualifier(\"secondary\")注解时，Spring 则会注入 BasicDataSource。",
+      "keywords": [
+        "Spring",
+        "Bean"
+      ]
+    },
+    {
+      "question": "能说一下Bean的生命周期吗？",
+      "answer": "Bean 的生命周期可以分为 5 个主要阶段，我按照实际的执行顺序来说一下。\n\n第一个阶段是实例化。Spring 容器会根据 BeanDefinition，通过反射调用 Bean 的构造方法创建对象实例。如果有多个构造方法，Spring 会根据依赖注入的规则选择合适的构造方法。\n\n第二阶段是属性赋值。这个阶段 Spring 会给 Bean 的属性赋值，包括通过@Autowired、@Resource这些注解注入的依赖对象，以及通过@Value注入的配置值。\n\n第三阶段是初始化。这个阶段会依次执行：\n\n• @PostConstruct标注的方法\n• InitializingBean 接口的 afterPropertiesSet 方法\n• 通过@Bean的 initMethod 指定的初始化方法\n\n我在项目中经常用@PostConstruct来做一些初始化工作，比如缓存预加载、DB 配置等等。\n\n初始化后，Spring 还会调用所有注册的 BeanPostProcessor 后置处理方法。这个阶段经常用来创建代理对象，比如 AOP 代理。\n\n第五阶段是使用 Bean。比如我们的 Controller 调用 Service，Service 调用 DAO。\n\n最后是销毁阶段。当容器关闭或者 Bean 被移除的时候，会依次执行：\n\n• @PreDestroy标注的方法\n• DisposableBean 接口的 destroy 方法\n• 通过@Bean的 destroyMethod 指定的销毁方法",
+      "keywords": [
+        "接口",
+        "缓存",
+        "Spring",
+        "AOP",
+        "Bean"
+      ]
+    },
+    {
+      "question": "Bean的作用域有哪些?",
+      "answer": "Bean 的作用域决定了 Bean 实例的生命周期和创建策略，singleton 是默认的作用域。整个 Spring 容器中只会有一个 Bean 实例。不管在多少个地方注入这个 Bean，拿到的都是同一个对象。\n\n生命周期和 Spring 容器相同，容器启动时创建，容器销毁时销毁。\n\n实际开发中，像 Service、Dao 这些业务组件基本都是单例的，因为单例既能节省内存，又能提高性能。\n\n当把 scope 设置为 prototype 时，每次从容器中获取 Bean 的时候都会创建一个新的实例。\n\n当需要处理一些有状态的 Bean 时会用到 prototype，比如每个订单处理器需要维护不同的状态信息。\n\n需要注意的是，在 singleton Bean 中注入 prototype Bean 时要小心，因为 singleton Bean 只创建一次，所以 prototype Bean 也只会注入一次。这时候可以用@Lookup注解或者 ApplicationContext 来动态获取。\n\n除了 singleton 和 prototype，Spring 还支持其他作用域，比如 request、session、application 和 websocket。\n\n如果作用于是 request，表示在 Web 应用中，每个 HTTP 请求都会创建一个新的 Bean 实例，请求结束后 Bean 就被销毁。\n\n如果作用于是 session，表示在 Web 应用中，每个 HTTP 会话都会创建一个新的 Bean 实例，会话结束后 Bean 被销毁。\n\n典型的使用场景是购物车、用户登录状态这些需要在整个会话期间保持的信息。\n\napplication 作用域表示在整个应用中只有一个 Bean 实例，类似于 singleton，但它的生命周期与 ServletContext 绑定。\n\nwebsocket 作用域表示在 WebSocket 会话中每个连接都有自己的 Bean 实例。WebSocket 连接建立时创建，连接关闭时销毁。",
+      "keywords": [
+        "Spring",
+        "Bean",
+        "HTTP",
+        "Socket"
+      ]
+    },
+    {
+      "question": "Spring中的单例Bean会存在线程安全问题吗？",
+      "answer": "首先要明确一点。Spring 容器本身保证了 Bean 创建过程的线程安全，也就是说不会出现多个线程同时创建同一个单例 Bean 的情况。但是 Bean 创建完成后的使用过程，Spring 就不管了。\n\n换句话说，单例 Bean 在被创建后，如果它的内部状态是可变的，那么在多线程环境下就可能会出现线程安全问题。\n\n比如说在技术派项目中，有一个敏感词过滤的 Bean，我们就需要使用 volatile 关键字来保证多线程环境下的可见性。\n\n如果 Bean 中没有成员变量，或者成员变量都是不可变的，final 修饰的，那么就不存在线程安全问题。",
+      "keywords": [
+        "volatile",
+        "Spring",
+        "Bean"
+      ]
+    },
+    {
+      "question": "为什么IDEA不推荐使用@Autowired注解注入Bean？",
+      "answer": "前情提要：当使用@Autowired注解注入 Bean 时，IDEA 会提示“Field injection is not recommended”。\n\n第一个是字段注入不利于单元测试。字段注入需要使用反射或 Spring 容器才能注入依赖，测试更复杂；而构造方法注入可以直接通过构造方法传入 Mock 对象，测试起来更简单。\n\n第二个是字段注入会隐藏循环依赖问题，而构造方法注入会在项目启动时就去检查依赖关系，能更早发现问题。\n\n第三个是构造方法注入可以使用 final 字段确保依赖在对象创建时就被初始化，避免了后续修改的风险。\n\n在技术派项目中，我们已经在使用构造方法注入的方式来管理依赖关系。\n\n不过话说回来，@Autowired的字段注入方式在一些简单的场景下还是可以用的，主要看团队的编码规范吧。",
+      "keywords": [
+        "Spring",
+        "Bean"
+      ]
+    },
+    {
+      "question": "@Autowired的实现原理了解吗？",
+      "answer": "@Autowired是 Spring 实现依赖注入的核心注解，其实现原理基于反射机制和 BeanPostProcessor 接口。\n\n整个过程分为两个主要阶段。第一个阶段是依赖收集阶段，发生在 Bean 实例化之后、属性赋值之前。Autowired的 Processor 会扫描 Bean 的所有字段、方法和构造方法，找出标注了@Autowired注解的地方，然后把这些信息封装成Injection元数据对象缓存起来。这个过程用到了大量的反射操作，需要分析类的结构、注解信息等等。\n\n第二个阶段是依赖注入阶段，Spring 会取出之前缓存的Injection元数据对象，然后逐个处理每个注入点。对于每个@Autowired标注的字段或方法，Spring 会根据类型去容器中查找匹配的 Bean。\n\n在具体的注入过程中，Spring 会使用反射来设置字段的值或者调用 setter 方法。比如对于字段注入，会调用Field.set()方法；对于 setter 注入，会调用Method.invoke()方法。",
+      "keywords": [
+        "封装",
+        "接口",
+        "缓存",
+        "Spring",
+        "Bean"
+      ]
+    },
+    {
+      "question": "什么是自动装配？",
+      "answer": "自动装配的本质就是让 Spring 容器自动帮我们完成 Bean 之间的依赖关系注入，而不需要我们手动去指定每个依赖。简单来说，就是“我们不用告诉 Spring 具体怎么注入，Spring 自己会想办法找到合适的 Bean 注入进来”。\n\n自动装配的工作原理简单来说就是，Spring 容器在启动时自动扫描@ComponentScan指定包路径下的所有类，然后根据类上的注解，比如@Autowired、@Resource等，来判断哪些 Bean 需要被自动装配。\n\n之后分析每个 Bean 的依赖关系，在创建 Bean 的时候，根据装配规则自动找到合适的依赖 Bean，最后根据反射将这些依赖注入到目标 Bean 中。",
+      "keywords": [
+        "Spring",
+        "Bean"
+      ]
+    },
+    {
+      "question": "什么是循环依赖?",
+      "answer": "简单来说就是两个或多个 Bean 相互依赖，比如说 A 依赖 B，B 依赖 A，或者 C 依赖 C，就成了循环依赖。",
+      "keywords": [
+        "Bean"
+      ]
+    },
+    {
+      "question": "Spring怎么解决循环依赖呢？",
+      "answer": "Spring 通过三级缓存机制来解决循环依赖：\n\n• 一级缓存：存放完全初始化好的单例 Bean。\n• 二级缓存：存放提前暴露的 Bean，实例化完成，但未初始化完成。\n• 三级缓存：存放 Bean 工厂，用于生成提前暴露的 Bean。\n\n以 A、B 两个类发生循环依赖为例：\n\n第 1 步：开始创建 Bean A。\n\n• Spring 调用 A 的构造方法，创建 A 的实例。此时 A 对象已存在，但 b属性还是 null。\n• 将 A 的对象工厂放入三级缓存。\n• 开始进行 A 的属性注入。\n\n第 2 步：A 需要注入 B，开始创建 Bean B。\n\n• 发现需要 B，但 B 还不存在，所以开始创建 B。\n• 调用 B 的构造方法，创建 B 的实例。此时 B 对象已存在，但 a 属性还是 null。\n• 将 B 的对象工厂放入三级缓存。\n• 开始进行 B 的属性注入。\n\n第 3 步：B 需要注入 A，从缓存中获取 A。\n\n• B 需要注入 A，先从一级缓存找 A，没找到。\n• 再从二级缓存找 A，也没找到。\n• 最后从三级缓存找 A，找到了 A 的对象工厂。\n• 调用 A 的对象工厂得到 A 的实例。这时 A 已经实例化了，虽然还没完全初始化。\n• 将 A 从三级缓存移到二级缓存。\n• B 拿到 A 的引用，完成属性注入。\n\n• B 的属性注入完成，执行@PostConstruct等初始化逻辑。\n• B 完全创建完成，从三级缓存移除，放入一级缓存。\n\n• 回到 A 的创建过程，A 拿到完整的 B 实例，完成属性注入。\n• A 执行初始化逻辑，创建完成。\n• A 从二级缓存移除，放入一级缓存。\n\n用代码来模拟这个过程，是这样的：",
+      "keywords": [
+        "缓存",
+        "Spring",
+        "Bean"
+      ]
+    },
+    {
+      "question": "为什么需要三级缓存而不是两级？",
+      "answer": "Spring 设计三级缓存主要是为了解决 AOP 代理的问题。\n\n我举个具体的例子来说明一下。假设我们有 A 和 B 两个类相互依赖，A 的某个方法上面还标注了@Transactional注解，这意味着 A 最终需要被 Spring 创建成一个代理对象。\n\n如果只有二级缓存的话，当创建 A 的时候，我们需要把 A 的原始对象提前放到缓存里面，然后 B 在创建的时候从缓存中拿到 A 的原始对象。\n\n但是问题来了，A 完成初始化后，由于有@Transactional注解，Spring 会把 A 包装成一个代理对象放到容器中。这样就出现了一个很严重的问题：B 里面持有的是 A 的原始对象，而容器中存的是 A 的代理对象，同一个 Bean 居然有两个不同的实例，这肯定是不对的。\n\n三级缓存就是为了解决这个问题而设计的。三级缓存里面存放的不是 Bean 的实例，而是一个对象工厂，这是一个函数式接口。\n\n当 B 需要 A 的时候，会调用这个对象工厂的 getObject 方法，这个方法里面会判断 A 是否需要被代理。如果需要代理，就创建 A 的代理对象返回给 B；如果不需要代理，就返回 A 的原始对象。这样就保证了 B 拿到的 A 和最终放入容器的 A 是同一个对象。\n\n简单来说，三级缓存的核心作用就是延迟决策。它让 Spring 在真正需要 Bean 的时候才决定返回原始对象还是代理对象，这样就避免了对象不一致的问题。如果没有三级缓存，Spring 要么无法在循环依赖的情况下支持 AOP，要么就会出现同一个 Bean 有多个实例的问题，这些都是不可接受的。",
+      "keywords": [
+        "接口",
+        "缓存",
+        "Spring",
+        "AOP",
+        "Bean"
+      ]
+    },
+    {
+      "question": "说一说什么是IoC？",
+      "answer": "IoC 的全称是 Inversion of Control，也就是控制反转。这里的“控制”指的是对象创建和依赖关系管理的控制权。\n\n以前我们写代码的时候，如果 A 类需要用到 B 类，我们就在 A 类里面直接 new 一个 B 对象出来，这样 A 类就控制了 B 类对象的创建。\n\n有了 IoC 之后，这个控制权就“反转”了，不再由 A 类来控制 B 对象的创建，而是交给外部的容器来管理。\n\n----这部分面试中可以不背 start----\n\n婚介所就相当于一个 IoC 容器，我就是一个对象，我需要的女朋友就是另一个对象，我不用关心女朋友是怎么来的，我只需要告诉婚介所我需要什么样的女朋友，婚介所就帮我去找。\n\n----这部分面试中可以不背 end----",
+      "keywords": [
+        "IoC"
+      ]
+    },
+    {
+      "question": "能说一下IoC的实现机制吗？",
+      "answer": "好的，Spring IoC 的实现机制还是比较复杂的，我尽量用比较通俗的方式来解释一下整个流程。\n\n第一步是加载 Bean 的定义信息。Spring 会扫描我们配置的包路径，找到所有标注了@Component、@Service、@Repository这些注解的类，然后把这些类的元信息封装成 BeanDefinition 对象。\n\n第二步是 Bean 工厂的准备。Spring 会创建一个 DefaultListableBeanFactory 作为 Bean 工厂来负责 Bean 的创建和管理。\n\n第三步是 Bean 的实例化和初始化。这个过程比较复杂，Spring 会根据 BeanDefinition 来创建 Bean 实例。\n\n对于单例 Bean，Spring 会先检查缓存中是否已经存在，如果不存在就创建新实例。创建实例的时候会通过反射调用构造方法，然后进行属性注入，最后执行初始化回调方法。\n\n依赖注入的实现主要是通过反射来完成的。比如我们用@Autowired标注了一个字段，Spring 在创建 Bean 的时候会扫描这个字段，然后从容器中找到对应类型的 Bean，通过反射的方式设置到这个字段上。",
+      "keywords": [
+        "封装",
+        "缓存",
+        "Spring",
+        "IoC",
+        "Bean"
+      ]
+    },
+    {
+      "question": "说说BeanFactory和ApplicantContext的区别?",
+      "answer": "BeanFactory 算是 Spring 的“心脏”，而 ApplicantContext 可以说是 Spring 的完整“身躯”。\n\nBeanFactory 提供了最基本的 IoC 能力。它就像是一个 Bean 工厂，负责 Bean 的创建和管理。他采用的是懒加载的方式，也就是说只有当我们真正去获取某个 Bean 的时候，它才会去创建这个 Bean。\n\n它最主要的方法就是getBean()，负责从容器中返回特定名称或者类型的 Bean 实例。\n\nApplicationContext 是 BeanFactory 的子接口，在 BeanFactory 的基础上扩展了很多企业级的功能。它不仅包含了 BeanFactory 的所有功能，还提供了国际化支持、事件发布机制、AOP、JDBC、ORM 框架集成等等。\n\nApplicationContext 采用的是饿加载的方式，容器启动的时候就会把所有的单例 Bean 都创建好，虽然这样会导致启动时间长一点，但运行时性能更好。\n\n从使用场景来说，实际开发中用得最多的是 ApplicationContext。像 AnnotationConfigApplicationContext、WebApplicationContext 这些都是 ApplicationContext 的实现类。\n\n另外一个重要的区别是生命周期管理。ApplicationContext 会自动调用 Bean 的初始化和销毁方法，而 BeanFactory 需要我们手动管理。\n\n在 Spring Boot 项目中，我们可以通过@Autowired注入 ApplicationContext，或者通过实现 ApplicationContextAware 接口来获取 ApplicationContext。",
+      "keywords": [
+        "接口",
+        "Spring",
+        "IoC",
+        "AOP",
+        "Bean"
+      ]
+    },
+    {
+      "question": "项目启动时Spring的IoC会做什么？",
+      "answer": "第一件事是扫描和注册 Bean。IoC 容器会根据我们的配置，比如@ComponentScan指定的包路径，去扫描所有标注了@Component、@Service、@Controller这些注解的类。然后把这些类的元信息包装成 BeanDefinition 对象，注册到容器的 BeanDefinitionRegistry 中。这个阶段只是收集信息，还没有真正创建对象。\n\n第二件事是 Bean 的实例化和注入。这是最核心的过程，IoC 容器会按照依赖关系的顺序开始创建 Bean 实例。对于单例 Bean，容器会通过反射调用构造方法创建实例，然后进行属性注入，最后执行初始化回调方法。\n\n在依赖注入时，容器会根据@Autowired、@Resource这些注解，把相应的依赖对象注入到目标 Bean 中。比如 UserService 需要 UserDao，容器就会把 UserDao 的实例注入到 UserService 中。",
+      "keywords": [
+        "IoC",
+        "Bean"
+      ]
+    },
+    {
+      "question": "说说什么是 AOP？",
+      "answer": "AOP，也就是面向切面编程，简单点说，AOP 就是把一些业务逻辑中的相同代码抽取到一个独立的模块中，让业务逻辑更加清爽。\n\n----这部分面试中可以不背，方便大家理解 start----\n\n举个简单的例子，假设我们有很多个 Service 方法，每个方法都需要记录执行日志、检查权限、管理事务等等。如果没有 AOP 的话，我们可能需要在每个方法里都写这样的代码：\n\n如果每个方法都这样写，代码就会变得非常臃肿，AOP 就是为了解决这个问题，它可以让我们把这些横切关注点（如日志、权限、事务等）从业务代码中抽取出来。\n\n这样，我们就可以定义一个切面，在切面中统一处理这些横切关注点：\n\n然后，业务代码就变得非常干净了：\n\n----面试中可以不背，方便大家理解 end----\n\n从技术实现上来说，AOP 主要是通过动态代理来实现的。如果目标类实现了接口，就用 JDK 动态代理；如果没有实现接口，就用 CGLIB 来创建子类代理。代理对象会在方法执行前后插入我们定义的切面逻辑。",
+      "keywords": [
+        "JDK",
+        "接口",
+        "事务",
+        "AOP"
+      ]
+    },
+    {
+      "question": "AOP的应用场景有哪些？",
+      "answer": "答：AOP 在实际工作/编码学习中有很多应用场景，我按照使用频率来说说几个主要的。\n\n事务管理是用得最多的场景，基本上每个项目都会用到。只需要在 Service 方法上加个@Transactional注解，Spring 就会自动帮我们管理事务的开启、提交和回滚。\n\n----这部分面试可以不背，方便大家理解 start----\n\n第一步，定义@MdcDot注解：\n\n第二步，配置 MdcAspect 切面，拦截带有@MdcDot注解的方法或类，在方法执行前后进行 MDC 操作，记录方法执行耗时。\n\n第三步，在需要的地方加上@MdcDot注解。\n\n第四步，当接口被调用时，就可以看到对应的执行日志。\n\n----面试可以不背，方便大家理解 end----\n\n除此之外，还有权限控制、性能监控、缓存处理等场景。总的来说，任何需要在多个地方重复执行的通用逻辑，都可以考虑用 AOP 来实现。",
+      "keywords": [
+        "接口",
+        "事务",
+        "缓存",
+        "Spring",
+        "AOP"
+      ]
+    },
+    {
+      "question": "说说 Spring AOP 和 AspectJ 区别?",
+      "answer": "Spring AOP 只支持方法级别的织入，而且只能拦截 Spring 容器管理的 Bean。但是 AspectJ 几乎可以织入任何地方，包括方法、字段、构造方法、异常处理等等。\n\n从实现机制上来说，Spring AOP 是基于动态代理实现的，在运行时为目标对象创建代理，通过代理来执行切面逻辑。而 AspectJ 是通过字节码织入来实现的，它直接修改目标类的字节码，把切面逻辑编织到目标方法中。\n\n在实际项目中，我们大部分时候用的都是 Spring AOP，因为它能满足绝大多数需求，而且使用简单。只有在遇到 Spring AOP 无法解决的问题时，比如需要织入第三方 jar 包中的方法，或者监控字段才会考虑引入 AspectJ。\n\nSpring AOP 借鉴了很多 AspectJ 的概念和注解，我们在 Spring 中使用的@Aspect、@Pointcut这些注解，其实都是 AspectJ 定义的。",
+      "keywords": [
+        "字节码",
+        "Spring",
+        "AOP",
+        "Bean"
+      ]
+    },
+    {
+      "question": "说说 AOP 和反射的区别？（补充）",
+      "answer": "反射主要是为了让程序能够检查和操作自身的结构，比如获取类的信息、调用方法、访问字段等等。而 AOP 则是为了在不修改业务代码的前提下，动态地为方法添加额外的行为，比如日志记录、事务管理等。\n\n从技术实现来说，反射是 Java 语言本身提供的功能，通过java.lang.reflect包下的 API 来实现。而 AOP 通常需要框架支持，比如 Spring AOP 是通过动态代理实现的，而动态代理又是基于反射实现的。",
+      "keywords": [
+        "事务",
+        "Spring",
+        "AOP"
+      ]
+    },
+    {
+      "question": "说说JDK动态代理和CGLIB代理的区别？",
+      "answer": "JDK 动态代理和 CGLIB 代理是 Spring AOP 用来创建代理对象的两种方式。\n\n从使用条件来说，JDK 动态代理要求目标类必须实现至少一个接口，因为它是基于接口来创建代理的。而 CGLIB 代理不需要目标类实现接口，它是通过继承目标类来创建代理的。\n\n这是两者最根本的区别。比如我们有一个 TransferService 接口和 TransferServiceImpl 实现类，如果用 JDK 动态代理，创建的代理对象会实现 TransferService 接口；\n\n如果用 CGLIB，代理对象会继承 TransferServiceImpl 类。\n\n从实现原理来说，JDK 动态代理是 Java 原生支持的，它通过反射机制在运行时动态创建一个实现了指定接口的代理类。当我们调用代理对象的方法时，会被转发到 InvocationHandler 的 invoke 方法中，我们可以在这个方法里插入切面逻辑，然后再通过反射调用目标对象的真实方法。\n\nCGLIB 则是一个第三方的字节码生成库，它通过 ASM 字节码框架动态生成目标类的子类，然后重写父类的方法来插入切面逻辑。",
+      "keywords": [
+        "JDK",
+        "字节码",
+        "继承",
+        "接口",
+        "Spring",
+        "AOP"
+      ]
+    },
+    {
+      "question": "说说你对Spring事务的理解？",
+      "answer": "Spring 提供了两种事务管理方式，编程式事务和声明式事务。编程式事务就是我们要手动调用事务的开始、提交、回滚这些操作，虽然灵活但是代码比较繁琐。声明式事务只需要在需要事务的方法上加上@Transactional注解就好了，Spring 会帮我们自动处理事务的整个生命周期。\n\n----这部分可以不背，方便大家理解 start----\n\n编程式事务可以使用 TransactionTemplate 和 PlatformTransactionManager 来实现，允许我们在代码中直接控制事务的边界。\n\n----这部分可以不背，方便大家理解 end----\n\nSpring 事务的底层实现是通过 AOP 来完成的。当我们在方法上加@Transactional注解后，Spring 会为这个 Bean 创建代理对象，在方法执行前开启事务，方法正常返回时提交事务，如果方法抛出异常就回滚事务。\n\n声明式事务的优点是不需要在业务逻辑代码中掺杂事务管理的代码，缺点是，最细粒度只能到方法级别，无法到代码块级别。",
+      "keywords": [
+        "事务",
+        "Spring",
+        "AOP",
+        "Bean"
+      ]
+    },
+    {
+      "question": "声明式事务的实现原理了解吗？",
+      "answer": "Spring 的声明式事务管理是通过 AOP 和代理机制实现的，大致可以分为两个阶段。\n\n第一个阶段发生在 Spring 容器启动时，它会扫描所有的 Bean。如果发现某个 Bean 的方法上标注了@Transactional注解，Spring 不会直接返回这个原始的 Bean 实例。而是为这个 Bean 创建一个代理对象。这个代理对象拥有和原始对象完全相同的方法，但在内部悄悄地包裹了事务处理的逻辑。\n\n第二个阶段发生在方法调用的运行阶段，当我们的代码调用那个被@Transactional注解修饰的方法时，实际上调用的是 Spring 创建的那个代理对象的方法。\n\n事务拦截器会在代理对象执行真正的业务逻辑之前，根据@Transactional注解的配置获取事务属性，比如传播行为、隔离级别等，然后通过事务管理器来开启一个新的事务。并从数据库连接池获取一个连接，关闭其自动提交。\n\n接着，代理对象会调用原始 Bean 实例中真正的业务方法，如果业务方法顺利执行完毕，没有抛出任何异常，那么拦截器就会通过事务管理器提交事务，将之前的所有数据库操作永久保存。\n\n如果业务方法抛出了异常，拦截器会捕获到这个异常，并通过事务管理器回滚事务，将之前的所有数据库操作撤销。\n\n最后，无论事务是提交还是回滚，拦截器都会释放数据库连接。",
+      "keywords": [
+        "事务",
+        "Spring",
+        "AOP",
+        "Bean"
+      ]
+    },
+    {
+      "question": "@Transactional在哪些情况下会失效？",
+      "answer": "@Transactional虽然用起来很方便，但确实有一些“坑”，如果使用不当是会导致事务失效的。根据我的理解和实践，主要有以下几种常见情况：\n\n第一种，@Transactional注解用在非 public 修饰的方法上。\n\nSpring 的 AOP 代理机制决定了它无法代理 private 方法。因为 private 方法在子类中是不可见的，代理类无法覆盖它。因此，在 private 方法上加@Transactional注解是完全无效的。同理，protected 和 default 权限的方法也应避免使用。\n\n第二种，方法内部调用，这也是最容易被忽略的一种失效场景。如果在一个类的方法 A 中，直接调用本类的另外一个加了@Transactional的方法 B，那么方法 B 的事务是不会生效的。\n\n这是因为方法 A 调用方法 B 时，使用的是 this 引用，直接访问原始对象的方法，绕过了 Spring 的代理对象，也就导致代理对象中的事务逻辑没有机会执行。\n\n解决方法是把当前类作为一个 Bean 注入到自己中，然后通过这个注入的 Bean 来调用方法 B。\n\n第三种，如果在事务方法内部用 try-catch 捕获了异常，但没有在 catch 块中将异常重新抛出，或者抛出一个新的能触发回滚的异常，那么 Spring 的事务拦截器就无法感知到异常的发生，也就没办法回滚。\n\n第四种，Spring 事务默认只对 RuntimeException 和 Error 类型的异常进行回滚。如果在代码中抛出的是一个Checked Exception，是 Exception 的子类但不是 RuntimeException 的子类，又没有通过@Transactional(rollbackFor = Exception.class)指定事务回归的异常类型，那么事务同样不会回滚。",
+      "keywords": [
+        "事务",
+        "Spring",
+        "AOP",
+        "Bean"
+      ]
+    },
+    {
+      "question": "说说Spring事务的隔离级别？",
+      "answer": "事务的隔离级别定义了一个事务可以受其他并发事务影响的程度。SQL 标准定义的四个隔离级别，Spring 都支持，定义在 TransactionDefinition 接口中。\n\nSpring 在标准的隔离级别上定义了五个隔离级别：\n\n其中 DEFAULT 表示使用底层数据库的默认隔离级别。比如说对于 MySQL 来说，默认的隔离级别是可重复读，那就用可重复读；对于 Oracle 来说，默认是读已提交，那就用读已提交。在实际项目中，我们也通常都用 DEFAULT，让数据库自己决定合适的隔离级别。\n\n读未提交是最低的隔离级别，允许读取未提交的数据。这种级别会出现脏读问题，也就是一个事务可能会读到另一个事务还没提交的数据。比如 A 事务修改了一条数据但还没提交，B 事务就能读到这个修改后的值，如果 A 事务后来回滚了，B 事务读到的就是脏数据。这个级别在实际项目中基本不会使用，因为数据一致性无法保证。\n\n读已提交解决了脏读问题，但会出现不可重复读问题，也就是在同一个事务中多次读取同一条数据，可能得到不同的结果。比如 A 事务先读了一条数据，然后 B 事务修改并提交了这条数据，A 事务再次读取时就会发现数据变了。\n\n可重复读保证在同一个事务中多次读取同一条数据的结果是一致的，解决了不可重复读问题。但是会出现幻读问题，也就是在同一个事务中多次执行同一个查询，可能会看到不同数量的记录。比如 A 事务查询某个条件的记录数是 10 条，然后 B 事务插入了一条符合条件的记录并提交，A 事务再次查询时可能会看到 11 条记录。MySQL 的 InnoDB 存储引擎通过临键锁在很大程度上解决了幻读问题。\n\n串行化是最高的隔离级别，完全串行化执行事务，可以解决所有并发问题，包括脏读、不可重复读和幻读。但是性能是最差的，因为事务基本上是排队执行的。在实际项目中很少使用，除非对数据一致性有极高的要求。\n\n在 Spring 中设置隔离级别也很简单，可以在@Transactional注解中通过 isolation 属性来指定。\n\n不过在实际项目中，我们很少手动设置隔离级别，通常都是使用数据库的默认级别，只有在遇到特定的并发问题时才会考虑调整。",
+      "keywords": [
+        "接口",
+        "MySQL",
+        "InnoDB",
+        "事务",
+        "Spring"
+      ]
+    },
+    {
+      "question": "说说Spring的事务传播机制？",
+      "answer": "简单来说，当一个事务方法 A 调用另一个事务方法 B 时，方法 B 的事务应该如何运行？是加入方法 A 的现有事务，还是开启一个新事务，或者以非事务方式运行？这就是事务传播机制要解决的问题。\n\nSpring 定义了七种事务传播行为，其中 REQUIRED 是默认的传播行为，表示如果当前存在事务，则加入该事务；如果当前没有事务，则创建一个新的事务。\n\n比如说在技术派实战项目中，一个用户解锁付费文章的操作，会涉及到创建支付订单、更新订单状态等好几个数据库操作。\n\n这些不同操作的方法就可以放在一个@Transactional注解的方法里，它们就自动在同一个事务里了，要么一起成功，要么一起失败。\n\n当然，还有一些特殊情况。比如，我们希望记录一些操作日志，但不想因为主业务失败导致日志回滚。这时候 REQUIRES_NEW 就派上用场了。它不管当前有没有事务，都重新开启一个全新的、独立的事务来执行。这样，日志保存的事务和主业务的事务就互不干扰，即使主业务失败回滚，日志也能妥妥地保存下来。\n\n另外，还有像 SUPPORTS、 NOT_SUPPORTED 这些。SUPPORTS 比较佛系，有事务就用，没事务就不用，适合一些不重要的更新操作。而 NOT_SUPPORTED 则更干脆，它会把当前的事务挂起，以非事务的方式去执行。比如说我们的事务里需要调用一个第三方的、响应很慢的接口，如果这个调用也包含在事务里，就会长时间占用数据库连接。把它用 NOT_SUPPORTED 包起来，就可以避免这个问题。\n\n最后还有一个比较特殊的 NESTED，嵌套事务。它有点像 REQUIRES_NEW，但又不完全一样。NESTED 是父事务的一个子事务，父事务回滚，它肯定也得回滚。但它自己回滚，却不会影响到父事务。这个特性在处理一些批量操作，希望能部分回滚的场景下特别有用。不过它需要数据库支持 Savepoint 功能，MySQL 就支持。",
+      "keywords": [
+        "接口",
+        "MySQL",
+        "事务",
+        "Spring"
+      ]
+    },
+    {
+      "question": "Spring MVC 的核心组件有哪些？",
+      "answer": "Spring MVC 作为 Spring 框架中处理 Web 请求的核心模块，它的设计遵循了经典的 MVC 模式，根据我的理解，它的核心组件主要包括：\n\n前端控制器 DispatcherServlet，这是 Spring MVC 的入口和核心调度器。当一个 HTTP 请求到达服务器时，首先由 DispatcherServlet 接收。它负责将请求分发到合适的处理器，也就是 Controller 中的方法，并协调其他组件的工作。\n\n在 Spring Boot 项目中，DispatcherServlet 的启动是通过自动配置完成的。Spring Boot 会自动注册一个默认的 DispatcherServlet，并将其映射到/。\n\n处理器映射 HandlerMapping，当一个请求进来时，前端控制器会询问处理器映射：“这个 URL 应该由哪个 Controller 的哪个方法来处理？”然后它就会根据@RequestMapping、@GetMapping这些注解来匹配请求。\n\n处理器 Handler，实际上就是我们写的 Controller 方法，这是真正处理业务逻辑的地方。\n\n处理器适配器 HandlerAdapter，负责调用该处理器的方法，并处理参数绑定、类型转换等。因为处理器可能有不同的类型，比如注解方式、实现接口方式等，处理器适配器就是为了统一调用方式。\n\n视图解析器 ViewResolver，处理完业务逻辑后，如果需要渲染视图，ViewResolver 会根据返回的视图名称解析实际的视图对象，比如 Thymeleaf。在前后端分离的项目中，这个组件更多用于返回 JSON 数据。\n\n异常处理器 HandlerExceptionResolver，捕获并处理请求处理过程中抛出的异常。通常，我们可以通过@ControllerAdvice和@ExceptionHandler来自定义异常处理逻辑，确保返回友好的错误响应。\n\n除此之外，还有文件上传解析器 MultipartResolver，用于处理文件上传请求；拦截器 HandlerInterceptor，用于在请求处理前后执行一些额外的逻辑，比如权限校验、日志记录等。",
+      "keywords": [
+        "接口",
+        "Redis",
+        "持久化",
+        "Spring",
+        "HTTP"
+      ]
+    },
+    {
+      "question": "Spring MVC 的工作流程了解吗？",
+      "answer": "简单来说，Spring MVC 是一个基于 Servlet 的请求处理框架，核心流程可以概括为：请求接收 → 路由分发 → 控制器处理 → 视图解析。\n\n用户发起的 HTTP 请求，首先会被 DispatcherServlet 捕获，这是 Spring MVC 的“前端控制器”，负责拦截所有请求，起到统一入口的作用。\n\nDispatcherServlet 接收到请求后，会根据 URL、请求方法等信息，交给 HandlerMapping 进行路由匹配，查找对应的处理器，也就是 Controller 中的具体方法。\n\n找到对应 Controller 方法后，DispatcherServlet 会委托给处理器适配器 HandlerAdapter 进行调用。处理器适配器负责执行方法本身，并处理参数绑定、数据类型转换等。在注解驱动开发中，常用的是 RequestMappingHandlerAdapter。这一层会把请求参数自动注入到方法形参中，并调用 Controller 执行实际的业务逻辑。\n\nController 方法最终会返回结果，比如视图名称、ModelAndView 或直接返回 JSON 数据。\n\n当 Controller 方法返回视图名时，DispatcherServlet 会调用 ViewResolver 将其解析为实际的 View 对象，比如 Thymeleaf 页面。在前后端分离的接口项目中，这一步则通常是返回 JSON 数据。\n\n最后，由 View 对象完成渲染，或者将 JSON 结果直接通过 DispatcherServlet 返回给客户端。",
+      "keywords": [
+        "接口",
+        "Spring",
+        "HTTP"
+      ]
+    },
+    {
+      "question": "SpringMVC Restful 风格的接口流程是什么样的呢？",
+      "answer": "在传统的 MVC 中，Controller 方法通常返回一个视图名称或者 ModelAndView 对象，然后由视图解析器 ViewResolver 解析并渲染成 HTML 页面。但在 RESTful 架构中，通常返回的是 JSON 或 XML，不再是一个完整的页面。\n\n其中很重要的两个注解：@RestController相当于@Controller和@ResponseBody的结合。当在一个类上使用@RestController时，它会告诉 Spring 这个类中所有方法的返回值都应该被直接写入 HTTP 响应体中，而不再被解析为视图。\n\n@ResponseBody可以用在方法级别，作用相同。它标志着该方法的返回值将作为响应体内容，Spring 会跳过视图解析的步骤。\n\nHttpMessageConverter 是实现 RESTful 风格的关键。当 Spring 检测到@ResponseBody注解时，它会使用 HttpMessageConverter 来将 Controller 方法返回的 Java 对象序列化成指定的格式，如 JSON。\n\n默认情况下，如果类路径下有 Jackson 库，Spring Boot 会自动配置 MappingJackson2HttpMessageConverter 来处理 JSON 的转换。相应的，对于带有@RequestBody注解的方法参数，它也会用这个转换器将请求体中的 JSON 数据反序列化成 Java 对象。\n\n所以，RESTful 接口的流程可以概括为：请求到达前端控制器 DispatcherServlet → 通过 HandlerMapping 找到对应的 Controller 方法 → 执行方法并返回数据 → 使用 HttpMessageConverter 将数据转换为 JSON 或 XML 格式 → 直接写入 HTTP 响应体。\n\n总结来说，RESTful 接口的流程通过@RestController和 HttpMessageConverter “抄了近道”，省略了 ViewResolver 和 View 的渲染过程，直接将数据转换为指定的格式返回，非常适合前后端分离的应用场景。",
+      "keywords": [
+        "接口",
+        "Spring",
+        "HTTP"
+      ]
+    },
+    {
+      "question": "介绍一下 SpringBoot？",
+      "answer": "Spring Boot 可以说是 Spring 生态的一个重大突破，它极大地简化了 Spring 应用的开发和部署过程。\n\n以前我们用 Spring 开发项目的时候，需要配置一大堆 XML 文件，包括 Bean 的定义、数据源配置、事务配置等等，非常繁琐。而且还要手动管理各种 jar 包的依赖关系，很容易出现版本冲突的问题。部署的时候还要单独搭建 Tomcat 服务器，整个过程很复杂。Spring Boot 就是为了解决这些痛点而生的。\n\n“约定大于配置”是 Spring Boot 最核心的理念。它预设了很多默认配置，比如默认使用内嵌的 Tomcat 服务器，默认的日志框架是 Logback 等等。这样，我们开发者就只需要关注业务逻辑，不用再纠结于各种配置细节。\n\n自动装配也是 Spring Boot 的一大特色，它会根据项目中引入的依赖自动配置合适的 Bean。比如说，我们引入了 Spring Data JPA，Spring Boot 就会自动配置数据源；比如说，我们引入了 Spring Security，Spring Boot 就会自动配置安全相关的 Bean。\n\nSpring Boot 还提供了很多开箱即用的功能，比如 Actuator 监控、DevTools 开发工具、Spring Boot Starter 等等。Actuator 可以让我们轻松监控应用的健康状态、性能指标等；DevTools 可以加快开发效率，比如自动重启、热部署等；Spring Boot Starter 则是一些预配置好的依赖集合，让我们可以快速引入某些常用的功能。",
+      "keywords": [
+        "事务",
+        "Spring",
+        "Bean"
+      ]
+    },
+    {
+      "question": "Spring Boot的自动装配原理了解吗？",
+      "answer": "在 Spring Boot 中，开启自动装配的注解是@EnableAutoConfiguration。这个注解会告诉 Spring 去扫描所有可用的自动配置类。\n\nSpring Boot 为了进一步简化，把这个注解包含到了@SpringBootApplication注解中。也就是说，当我们在主类上使用@SpringBootApplication注解时，实际上就已经开启了自动装配。\n\n当 main 方法运行的时候，Spring 会去类路径下找spring.factories这个文件，读取里面配置的自动配置类列表。比如在我们的技术派项目中，paicoding-core 和 paicoding-service 模块里都有 spring.factories，分别注册了 ForumCoreAutoConfig 和 ServiceAutoConfig，这两个配置类就会在项目启动的时候被自动加载。\n\n然后每个自动配置类内部，通常会有一个@Configuration注解，同时结合各种@Conditional注解来做条件控制。像技术派的 RabbitMqAutoConfig 类，就用了@ConditionalOnProperty注解来判断配置文件里有没有开启 rabbitmq.switchFlag，来决定是否初始化 RabbitMQ 消费线程。\n\n另外一个常见的场景是自动注入 Bean，比如技术派的 ServiceAutoConfig 中就用了@ComponentScan来扫描 service 包，@MapperScan扫描 MyBatis 的 mapper 接口，实现业务层和 DAO 层的自动装配。\n\n具体的执行过程可以总结为：Spring Boot 项目在启动时加载所有的自动配置类，然后逐个检查它们的生效条件，当条件满足时就实例化并创建相应的 Bean。\n\n自动装配的执行时机是在 Spring 容器启动的时候。具体来说是在 ConfigurationClassPostProcessor 这个 BeanPostProcessor 中处理的，它会解析@Configuration类，包括通过@Import导入的自动配置类。",
+      "keywords": [
+        "接口",
+        "Spring",
+        "Bean"
+      ]
+    },
+    {
+      "question": "如何自定义一个 SpringBoot Starter?",
+      "answer": "第一步，SpringBoot 官方建议第三方 starter 的命名格式是 xxx-spring-boot-starter，所以我们可以创建一个名为my-spring-boot-starter的项目，一共包括两个模块，一个是 autoconfigure 模块，包含自动配置逻辑；一个是 starter 模块，只包含依赖声明。\n\n第二步，创建一个自动配置类，通常在 autoconfigure 包下，该类的作用是根据配置文件中的属性来创建和配置 Bean。\n\n第三步，创建一个配置属性类，用于读取配置文件中的属性。通常使用@ConfigurationProperties注解来标记这个类。\n\n第四步，创建一个简单的服务类，用于提供业务逻辑。\n\n第五步，在src/main/resources/META-INF目录下创建一个名为 spring.factories 文件，告诉 SpringBoot 在启动时要加载我们的自动配置类。\n\n第六步，使用 Maven 打包这个项目。\n\n第七步，在其他的 Spring Boot 项目中，通过 Maven 来添加这个自定义的 Starter 依赖，并通过 application.properties 配置信息：\n\n然后就可以在 Spring Boot 项目中注入 MyStarterProperties 来使用它。\n\n启动项目，然后在浏览器中输入localhost:8081/hello，就可以看到返回的内容是javabetter.cn，说明我们的自定义 Starter 已经成功工作了。",
+      "keywords": [
+        "Spring",
+        "Bean"
+      ]
+    },
+    {
+      "question": "Spring Boot 启动原理了解吗？",
+      "answer": "Spring Boot 的启动主要围绕两个核心展开，一个是@SpringBootApplication注解，一个是SpringApplication.run()方法。\n\n我先说一下@SpringBootApplication注解，它是一个组合注解，包含了@SpringBootConfiguration、@EnableAutoConfiguration和@ComponentScan，这三个注解的作用分别是：\n\n• @SpringBootConfiguration：标记这个类是一个 Spring Boot 配置类，相当于一个 Spring 配置文件。\n• @EnableAutoConfiguration：告诉 Spring Boot 可以进行自动配置。比如说，项目引入了 Spring MVC 的依赖，那么 Spring Boot 就会自动配置 DispatcherServlet、HandlerMapping 等组件。\n• @ComponentScan：扫描当前包及其子包下的组件，注册为 Bean。\n\n好，接下来我再说一下SpringApplication.run()方法，它是 Spring Boot 项目的启动入口，内部流程大致可以分为 5 个步骤：\n\n①、创建 SpringApplication 实例，并识别应用类型，比如说是标准的 Servlet Web 还是响应式的 WebFlux，然后准备监听器和初始化监听容器。\n\n②、创建并准备 ApplicationContext，将主类作为配置源进行加载。\n\n③、刷新 Spring 上下文，触发 Bean 的实例化，比如说扫描并注册@ComponentScan指定路径下的 Bean。\n\n④、触发自动配置，在 Spring Boot 2.7 及之前是通过 spring.factories 加载的，3.x 是通过读取AutoConfiguration.imports，并结合@ConditionalOn系列注解依据条件注册 Bean。\n\n⑤、如果引入了 Web 相关依赖，会创建并启动 Tomcat 容器，完成 HTTP 端口监听。",
+      "keywords": [
+        "Spring",
+        "Bean",
+        "HTTP"
+      ]
+    },
+    {
+      "question": "说一下 SpringBoot 和 SpringMVC 的区别？（补充）",
+      "answer": "SpringMVC 是 Spring 的一个模块，专门用来做 Web 开发，处理 HTTP 请求和响应。而Spring Boot 的目标是简化 Spring 应用的开发过程，可以通过 starter 的方式快速集成 SpringMVC。\n\n传统的 Web 项目通常需要手动配置很多东西，比如 DispatcherServlet、ViewResolver、HandlerMapping 等等。而 Spring Boot 则通过自动装配的方式，帮我们省去了这些繁琐的配置。\n\nSpring Boot 还内置了一个嵌入式的 Servlet 容器，比如 Tomcat，这样我们就不需要像传统的 Web 项目那样需要配置 Tomcat 容器，然后导出 war 包再运行。只需要打包成一个 JAR 文件，就可以直接通过java -jar命令运行。",
+      "keywords": [
+        "Spring",
+        "HTTP"
+      ]
+    },
+    {
+      "question": "Spring Boot 和 Spring 有什么区别？（补充）",
+      "answer": "从定位上来说，Spring 是一个完整的应用开发框架，提供了 IoC 容器、AOP 等各种功能模块。Spring Boot 不是一个独立的框架，而是基于 Spring 框架的脚手架，它的目标是让 Spring 应用的开发和部署变得简单高效。\n\nSpring 项目需要我们手动管理每个 jar 包的版本，经常会遇到版本冲突的问题。比如我们要用 Spring MVC，需要引入 spring-webmvc、jackson-databind、hibernate-validator 等一堆依赖，还要确保版本兼容。Spring Boot 通过 starter 机制解决了这个问题，只需要引入 spring-boot-starter-web 这一个依赖就可以了，它包含了所有相关的 jar 包，而且版本都是测试过的，可以兼容的。",
+      "keywords": [
+        "Spring",
+        "IoC",
+        "AOP"
+      ]
+    },
+    {
+      "question": "对 SpringCloud 了解多少？",
+      "answer": "Spring Cloud 其实是一套基于 Spring Boot 的微服务全家桶，帮我们把分布式系统里的基础设施做了一个“拿来即用”的封装，比如服务注册与发现、配置管理、负载均衡、熔断限流、链路追踪这些。\n\n我自己用得比较多的是 Spring Cloud Alibaba 这一套，PmHub 这个项目就是一个例子，比如：\n\n• 我们使用 Nacos 做服务注册和配置中心，并且将配置信息持久化到了 MySQL 中，这样就可以统一管理注册信息和配置信息，还支持动态刷新配置。\n• 使用 Gateway 做 API 网关，支持路由转发、全局过滤器、限流等功能。\n• 使用 Sentinel 做熔断、限流、降级策略，结合业务自定义规则比较方便。\n• 使用 OpenFeign 做服务间的声明式调用，比 RestTemplate 更省代码，也更清晰可维护。\n• 使用 Seata 处理分布式事务，这个在订单、支付、审批流场景中用得比较多。\n\n我觉得 Spring Cloud 最大的价值是统一了技术栈和编程模型，不需要我们去自己从零实现注册中心、熔断器这些基础设施。",
+      "keywords": [
+        "封装",
+        "MySQL",
+        "事务",
+        "持久化",
+        "Spring"
+      ]
+    },
+    {
+      "question": "SpringTask 了解吗？",
+      "answer": "SpringTask 是 Spring 框架提供的一个轻量级的任务调度框架，它允许我们开发者通过简单的注解来配置和管理定时任务。\n\n使用起来也非常方便，首先使用@EnableScheduling开启定时任务的支持。\n\n然后在需要定时任务的方法上加上@Scheduled注解，支持 fixedRate、fixedDelay 和 cron 表达式。技术派实战项目中，就使用过 cron 表达式在每天凌晨定时刷新文章的 sitemap。",
+      "keywords": [
+        "Spring"
+      ]
+    },
+    {
+      "question": "Spring Cache 了解吗？",
+      "answer": "Spring Cache 是 Spring 框架提供的一套缓存抽象，它通过提供统一的接口来支持多种缓存实现，如 Redis、Caffeine 等。\n\n我们只需要在方法上加几个注解，Spring 就会自动处理缓存的存取，这种声明式的缓存使用方式让业务代码和缓存逻辑能够完全分离。\n\n最常用的注解是@Cacheable，用来标识方法的返回值需要被缓存。\n\n方法在第一次执行后会把结果缓存起来，后续的调用就直接从缓存中返回，不再执行方法体。\n\n还有@CacheEvict注解，用于在方法执行前或执行后清除缓存。\n\nSpring Cache 是基于 AOP 实现的，通过拦截方法调用，在调用前后插入缓存逻辑。需要我们在配置中先启用缓存功能。",
+      "keywords": [
+        "接口",
+        "Redis",
+        "缓存",
+        "Spring",
+        "AOP"
+      ]
+    }
+  ]
+}

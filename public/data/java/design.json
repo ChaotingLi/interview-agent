@@ -1,0 +1,16 @@
+{
+  "category": "设计模式",
+  "category_key": "design",
+  "url": "http://javabetter.cn/sidebar/sanfene/shejimoshi.html",
+  "count": 1,
+  "questions": [
+    {
+      "question": "、什么是责任链模式？",
+      "answer": "推荐阅读：refactoringguru.cn：责任链模式\n\n责任链模式（Chain of Responsibility Pattern）是一种行为设计模式，它使多个对象都有机会处理请求，从而避免了请求的发送者和接收者之间的耦合关系。\n\n请求会沿着一条链传递，直到有一个对象处理它为止。这种模式常用于处理不同类型的请求以及在不确定具体接收者的情况下将请求传递给多个对象中的一个。\n\n天未：图解 23 种设计模式",
+      "keywords": [
+        "类",
+        "对象"
+      ]
+    }
+  ]
+}

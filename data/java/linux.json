@@ -1,0 +1,23 @@
+{
+  "category": "Linux",
+  "category_key": "linux",
+  "url": "http://javabetter.cn/sidebar/sanfene/linux.html",
+  "count": 3,
+  "questions": [
+    {
+      "question": "Linux 常用命令",
+      "answer": "推荐阅读：常用高频 Linux 速查备忘手册\n\n我自己常用的 Linux 命令有：\n\ntop 用来查看系统资源ps -ef | grep java查看 Java 进程netstat查看网络连接ping 测试网络连通性find 查找文件chmod 修改文件权限kill 终止进程df 查看磁盘空间mkdir 创建目录、rm 删除文件、cp 复制文件、mv 移动文件zip 压缩文件、unzip 解压文件等等这些。\n\nJava 面试指南（付费）收录的作业帮面经同学 1 Java 后端一面面试原题：常用linux命令Java 面试指南（付费）收录的虾皮面经同学 13 一面面试原题：常见的linux命令Java 面试指南（付费）收录的阿里云面经同学 22 面经：linux常用命令",
+      "keywords": []
+    },
+    {
+      "question": "Linux 常用命令",
+      "answer": "推荐阅读：常用高频 Linux 速查备忘手册\n\n我自己常用的 Linux 命令有：\n\ntop 用来查看系统资源ps -ef | grep java查看 Java 进程netstat查看网络连接ping 测试网络连通性find 查找文件chmod 修改文件权限kill 终止进程df 查看磁盘空间mkdir 创建目录、rm 删除文件、cp 复制文件、mv 移动文件zip 压缩文件、unzip 解压文件等等这些。\n\nJava 面试指南（付费）收录的作业帮面经同学 1 Java 后端一面面试原题：常用linux命令Java 面试指南（付费）收录的虾皮面经同学 13 一面面试原题：常见的linux命令Java 面试指南（付费）收录的阿里云面经同学 22 面经：linux常用命令",
+      "keywords": []
+    },
+    {
+      "question": "Linux 常用命令",
+      "answer": "推荐阅读：常用高频 Linux 速查备忘手册\n\n我自己常用的 Linux 命令有：\n\ntop 用来查看系统资源ps -ef | grep java查看 Java 进程netstat查看网络连接ping 测试网络连通性find 查找文件chmod 修改文件权限kill 终止进程df 查看磁盘空间mkdir 创建目录、rm 删除文件、cp 复制文件、mv 移动文件zip 压缩文件、unzip 解压文件等等这些。\n\nJava 面试指南（付费）收录的作业帮面经同学 1 Java 后端一面面试原题：常用linux命令Java 面试指南（付费）收录的虾皮面经同学 13 一面面试原题：常见的linux命令Java 面试指南（付费）收录的阿里云面经同学 22 面经：linux常用命令",
+      "keywords": []
+    }
+  ]
+}

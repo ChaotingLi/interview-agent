@@ -1,0 +1,746 @@
+88. 合并两个有序数组
+
+https://leetcode.cn/problems/merge-sorted-array/
+
+easy
+
+
+
+class Solution {
+    public void merge(int[] nums1, int m, int[] nums2, int n) {
+        int p1=m-1;int p2=n-1;
+        int tail=m+n-1;
+        int cur;
+        while(p1>=0||p2>=0){
+            if(p1==-1){
+                cur=nums2[p2--];
+            }else if(p2==-1){
+                cur=nums1[p1--];
+            }else if(nums1[p1]>nums2[p2]){
+                cur=nums1[p1--];
+            }else{
+                cur=nums2[p2--];
+            }
+            nums1[tail--]=cur;
+        }
+    }
+}
+
+27. 移除元素
+
+https://leetcode.cn/problems/remove-element/
+
+easy
+
+
+
+class Solution {
+    public int removeElement(int[] nums, int val) {
+        int r=nums.length;
+        int l=0;
+        while(l<r){
+            if(nums[l]==val){
+                nums[l]=nums[r-1];
+                r--;
+            }else{
+                l++;
+            }
+        }
+        return l;
+    }
+}
+
+26. 删除有序数组中的重复项
+
+https://leetcode.cn/problems/remove-duplicates-from-sorted-array/
+
+easy
+
+
+
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int n = nums.length;
+        if (n == 0) {
+            return 0;
+        }
+        int l=1;int r=1;
+        while(r<nums.length){
+            if(nums[r]!=nums[r-1]){
+                nums[l]=nums[r];
+                l++;
+            }
+            r++;
+        }
+        return l;
+    }
+}
+
+80. 删除有序数组中的重复项 II
+
+https://leetcode.cn/problems/remove-duplicates-from-sorted-array-ii/
+
+mid
+
+
+
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        int len=nums.length;
+        if(len<=2){
+            return len;
+        }
+        int l=2;int r=2;
+        while(r<len){
+            if(nums[r]!=nums[l-2]){
+                nums[l]=nums[r];
+                l++;
+            }
+            r++;
+        }
+        return l;
+    }
+}
+
+410. 分割数组的最大值
+
+https://leetcode.cn/problems/split-array-largest-sum/
+
+hard
+
+
+
+class Solution {
+    public int splitArray(int[] nums, int k) {
+        int l=0;int r=0;
+        for(int i=0;i<nums.length;i++){
+            r+=nums[i];
+            if(l<nums[i]){
+                l=nums[i];
+            }
+        }
+        while(l<r){
+            int mid=l+(r-l)/2;
+            if(check(nums,mid,k)){
+                r=mid;
+            }else{
+                l=mid+1;
+            }
+        }
+        return l;
+    }
+    public boolean check(int[] nums,int mid,int k){
+        int sum=0;
+        int cut=1;
+        for(int num:nums){
+            if(sum+num>mid){
+                cut++;
+                sum=num;
+            }else{
+                sum+=num;
+            }
+        }
+        return cut<=k;
+    }
+}
+
+91. 解码方法
+
+https://leetcode.cn/problems/decode-ways/
+
+mid
+
+
+
+class Solution {
+    public int numDecodings(String s) {
+        int len=s.length();
+        int[] dp=new int[len+1];
+        dp[0]=1;
+        for(int i=1;i<=len;i++){
+            if(s.charAt(i-1)!='0'){
+                dp[i]+=dp[i-1];
+            }
+            if(i>1&&s.charAt(i-2)!='0'&&((s.charAt(i-2)-'0')*10+(s.charAt(i-1)-'0')<=26)){
+                dp[i]+=dp[i-2];
+            }
+        }
+        return dp[len];
+    }
+}
+
+151. 反转字符串中的单词
+
+https://leetcode.cn/problems/reverse-words-in-a-string/
+
+mid
+
+
+
+class Solution {
+    public String reverseWords(String s) {
+        int left=0;int right=s.length()-1;
+        while(left<=right&&s.charAt(left)==' '){
+            left++;
+        }
+        while(left<=right&&s.charAt(right)==' '){
+            right--;
+        }
+        Deque<String> dq=new ArrayDeque<String>();
+        StringBuffer word=new StringBuffer();
+        while(left<=right){
+            char c=s.charAt(left);
+            if(word.length()!=0&&c==' '){
+                dq.offerFirst(word.toString());
+                word.setLength(0);
+            }else if(c!= ' '){
+                word.append(c);
+            }
+            left++;
+        }
+        dq.offerFirst(word.toString());
+        return String.join(" ",dq);
+    }
+}
+
+297. 二叉树的序列化与反序列化
+
+https://leetcode.cn/problems/serialize-and-deserialize-binary-tree/
+
+hard
+
+
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode(int x) { val = x; }
+ * }
+ */
+public class Codec {
+    // Encodes a tree to a single string.
+    public String serialize(TreeNode root) {
+        StringBuilder str=new StringBuilder();
+        serialize(root,str);
+        return str.toString();
+    }
+    public void serialize(TreeNode root,StringBuilder str){
+        if(root==null){
+            str.append("null,");
+            return;
+        }
+        str.append(root.val);
+        str.append(',');
+        serialize(root.left,str);
+        serialize(root.right,str);
+    }
+    // Decodes your encoded data to tree.
+    public TreeNode deserialize(String data) {
+        String[] sarr=data.split(",");
+        List<String> nodes=new LinkedList<String>(Arrays.asList(sarr));
+        return deserialize(nodes);
+    }
+    public TreeNode deserialize(List<String> nodes){
+        if(nodes.isEmpty()){
+            return null;
+        }
+        String first=nodes.removeFirst();
+        if(first.equals("null")){
+            return null;
+        }
+        TreeNode node=new TreeNode(Integer.valueOf(first));
+        node.left=deserialize(nodes);
+        node.right=deserialize(nodes);
+        return node;
+    }
+}
+// Your Codec object will be instantiated and called as such:
+// Codec ser = new Codec();
+// Codec deser = new Codec();
+// TreeNode ans = deser.deserialize(ser.serialize(root));
+
+450. 删除二叉搜索树中的节点
+
+https://leetcode.cn/problems/delete-node-in-a-bst/
+
+mid
+
+
+
+/**
+ * Definition for a binary tree node.
+ * public class TreeNode {
+ *     int val;
+ *     TreeNode left;
+ *     TreeNode right;
+ *     TreeNode() {}
+ *     TreeNode(int val) { this.val = val; }
+ *     TreeNode(int val, TreeNode left, TreeNode right) {
+ *         this.val = val;
+ *         this.left = left;
+ *         this.right = right;
+ *     }
+ * }
+ */
+class Solution {
+    public TreeNode deleteNode(TreeNode root, int key) {
+        if(root==null){
+            return null;
+        }
+        if(root.val>key){
+            root.left=deleteNode(root.left,key);
+            return root;
+        }
+        if(root.val<key){
+            root.right=deleteNode(root.right,key);
+            return root;
+        }
+        if(root.val==key){
+            if(root.left==null&&root.right==null){
+                return null;
+            }
+            if(root.left==null){
+                return root.right;
+            }
+            if(root.right==null){
+                return root.left;
+            }
+            TreeNode newRoot=root.right;
+            while(newRoot.left!=null){
+                newRoot=newRoot.left;
+            }
+            root.right=deleteNode(root.right,newRoot.val);
+            newRoot.left=root.left;
+            newRoot.right=root.right;
+            return newRoot;
+        }
+        return root;
+    }
+}
+
+47. 全排列 II
+
+https://leetcode.cn/problems/permutations-ii/
+
+mid
+
+
+
+class Solution {
+    public List<List<Integer>> permuteUnique(int[] nums) {
+        List<List<Integer>> res=new ArrayList<>();
+        Arrays.sort(nums);
+        boolean[] used=new boolean[nums.length];
+        backtrack(res,nums,new ArrayList(), used);
+        return res;
+    }
+    public void backtrack(List<List<Integer>> res,int[] nums,List<Integer> list,boolean[] used){
+        if(list.size()==nums.length){
+            res.add(new ArrayList<Integer>(list));
+            return;
+        }
+        for(int i=0;i<nums.length;i++){
+            if(used[i]||i>0&&nums[i]==nums[i-1]&&!used[i-1]){
+                continue;
+            }
+            used[i]=true;
+            list.add(nums[i]);
+            backtrack(res,nums,list,used);
+            used[i]=false;
+            list.remove(list.size()-1);
+        }
+    }
+}
+
+224. 基本计算器
+
+https://leetcode.cn/problems/basic-calculator/
+
+hard
+
+
+
+class Solution {
+    public int calculate(String s) {
+        Deque<Integer> stack=new LinkedList<>();
+        stack.push(1);
+        int sign=1;
+        int res=0;
+        int len=s.length();
+        int i=0;
+        while(i<len){
+            if(s.charAt(i)==' '){
+                i++;
+            }else if(s.charAt(i)=='+'){
+                sign=stack.peek();
+                i++;
+            }else if(s.charAt(i)=='-'){
+                sign=-stack.peek();
+                i++;
+            }else if(s.charAt(i)=='('){
+                stack.push(sign);
+                i++;
+            }else if(s.charAt(i)==')'){
+                stack.pop();
+                i++;
+            }else{
+                int num=0;
+                while(i<len&&Character.isDigit(s.charAt(i))){
+                    num=num*10+(s.charAt(i)-'0');
+                    i++;
+                }
+                res+=sign*num;
+            }
+        }
+        return res;
+    }
+}
+
+227. 基本计算器 II
+
+https://leetcode.cn/problems/basic-calculator-ii/
+
+mid
+
+
+
+class Solution {
+    public int calculate(String s) {
+        Deque<Integer> stack=new LinkedList<>();
+        char sign='+';
+        int num=0;
+        int len=s.length();
+        for(int i=0;i<len;i++){
+            char c=s.charAt(i);
+            if(Character.isDigit(c)){
+                num=num*10+c-'0';
+            }
+            if(!Character.isDigit(c)&&c!=' '||i==len-1){
+                switch(sign){
+                    case '+': stack.push(num);break;
+                    case '-': stack.push(-num);break;
+                    case '*': stack.push(stack.pop()*num);break;
+                    case '/': stack.push(stack.pop()/num);break;
+                }
+                num=0;
+                sign=c;
+            }
+            
+        }
+        int sum=0;
+        for(int k:stack){
+            sum+=k;
+        }
+        return sum;
+    }
+}
+
+
+468. 验证IP地址
+
+https://leetcode.cn/problems/validate-ip-address/
+
+mid
+
+
+
+class Solution {
+    public String validIPAddress(String queryIP) {
+        if(validIPv4Address(queryIP)){
+            return "IPv4";
+        }
+        return validIPv6Address(queryIP)? "IPv6":"Neither";
+    }
+    public boolean validIPv4Address(String queryIP){
+        if(queryIP.startsWith(".")||queryIP.endsWith(".")){
+            return false;
+        }
+        String[] strs=queryIP.split("\\.");
+        if(strs.length!=4){
+            return false;
+        }
+        for(String str:strs){
+            if(str.length()<=0||str.length()>3){
+                return false;
+            }
+            for(char c:str.toCharArray()){
+                if(!Character.isDigit(c)){
+                    return false;
+                }
+            }
+            int val=Integer.parseInt(str);
+            if(val<0||val>255){
+                return false;
+            }
+            if(!String.valueOf(val).equals(str)){
+                return false;
+            }
+        }
+        return true;
+    }
+    public boolean validIPv6Address(String queryIP){
+        if(queryIP.startsWith(":")||queryIP.endsWith(":")){
+            return false;
+        }
+        String[] strs=queryIP.split(":");
+        if(strs.length!=8){
+            return false;
+        }
+        for(String str:strs){
+            if(str.length()<=0||str.length()>4){
+                return false;
+            }
+            for(char c:str.toCharArray()){
+                if(Character.isDigit(c)){
+                    continue;
+                }
+                if(Character.isAlphabetic(c)){
+                    if("ABCDEFabcdef".indexOf(c)==-1){
+                        return false;
+                    }
+                }else{
+                    return false;
+                }
+            }
+            
+        }
+        return true;
+    }
+}
+
+110. 平衡二叉树
+
+https://leetcode.cn/problems/balanced-binary-tree/
+
+easy
+
+
+
+class Solution {
+    public boolean isBalanced(TreeNode root) {
+        return height(root)>=0;
+    }
+    public int height(TreeNode root){
+        if(root==null){
+            return 0;
+        }
+        int l=height(root.left);
+        int r=height(root.right);
+        if(l==-1||r==-1||Math.abs(r-l)>1){
+            return -1;
+        }else{
+            return Math.max(l,r)+1;
+        }
+    }
+}
+
+261. 以图判树
+
+https://leetcode.cn/problems/graph-valid-tree/
+
+mid
+
+给定编号从 0 到 n - 1 的 n 个结点。给定一个整数 n 和一个 edges 列表，其中 edges[i] = [ai, bi] 表示图中节点 ai 和 bi 之间存在一条无向边。
+如果这些边能够形成一个合法有效的树结构，则返回 true ，否则返回 false 。
+ 
+示例 1：
+
+输入: n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]
+输出: true
+示例 2:
+
+来自 <https://leetcode.cn/problems/graph-valid-tree/description/> 
+
+
+class Solution {
+    public boolean validTree(int n, int[][] edges) {
+        if(edges.length!=n-1){
+            return false;
+        }
+        List<List<Integer>> graph=new ArrayList<>();
+        for(int i=0;i<n;i++){
+            graph.add(new ArrayList<Integer>());
+        }
+        for(int[] edge:edges){
+            graph.get(edge[0]).add(edge[1]);
+            graph.get(edge[1]).add(edge[0]);
+        }
+        boolean[] visited=new boolean[n];
+        dfs(0,graph,visited);
+        for(boolean v:visited){
+            if(!v){
+                return false;
+            }   
+        }
+        return true;
+    }
+    public void dfs(int n,List<List<Integer>> graph,boolean[] visited){
+        visited[n]=true;
+        for(int v:graph.get(n)){
+            if(!visited[v]){
+                dfs(v,graph,visited);
+            }
+        }
+    }
+}
+
+772. 基本计算器 III
+
+https://leetcode.cn/problems/basic-calculator-iii/
+
+hard
+
+实现一个基本的计算器来计算简单的表达式字符串。
+表达式字符串只包含非负整数，算符 +、-、*、/ ，左括号 ( 和右括号 ) 。整数除法需要 向下截断 。
+你可以假定给定的表达式总是有效的。所有的中间结果的范围均满足 [-231, 231 - 1] 。
+注意：你不能使用任何将字符串作为表达式求值的内置函数，比如 eval() 。
+ 
+示例 1：
+输入：s = "1+1"
+输出：2
+示例 2：
+输入：s = "6-4/2"
+输出：4
+示例 3：
+输入：s = "2*(5+5*2)/3+(6/2+8)"
+输出：21
+
+来自 <https://leetcode.cn/problems/basic-calculator-iii/description/> 
+
+
+class Solution {
+    int i=0;
+    public int calculate(String s) {
+        Deque<Integer> stack=new LinkedList<>();
+        char sign='+';
+        int num=0;
+        int len=s.length();
+        while(i<len){
+            char c=s.charAt(i);
+            if(Character.isDigit(c)){
+                num=num*10+(c-'0');
+            }
+            if(c=='('){
+                i++;
+                num=calculate(s);
+            }
+            if(!Character.isDigit(c)&&c!=' '||i==len-1){
+                switch(sign){
+                    case '+': stack.push(num);break;
+                    case '-': stack.push(-num);break;
+                    case '*': stack.push(stack.pop()*num);break;
+                    case '/': stack.push(stack.pop()/num);break;
+                }
+                sign=c;
+                num=0;
+            }
+            if(c==')'){
+                break;
+            }
+            i++;
+        }
+        int sum=0;
+        for(int k:stack){
+            sum+=k;
+        }
+        return sum;
+    }
+}
+
+378. 有序矩阵中第 K 小的元素
+
+https://leetcode.cn/problems/kth-smallest-element-in-a-sorted-matrix/
+
+mid
+
+
+
+class Solution {
+    public int kthSmallest(int[][] matrix, int k) {
+        int n=matrix.length;
+        int l=matrix[0][0];
+        int r=matrix[n-1][n-1];
+        while(l<r){
+            int mid=l+(r-l)/2;
+            if(check(matrix,mid,k)){
+                r=mid;
+            }else{
+                l=mid+1;
+            }
+        }
+        return l;
+    }
+    public boolean check(int[][] matrix,int mid,int k){
+        int i=matrix.length-1;
+        int j=0;
+        int count=0;
+        while(i>=0&&j<matrix.length){
+            if(matrix[i][j]<=mid){
+                count+=i+1;
+                j++;
+            }else{
+                i--;
+            }
+        }
+        return count>=k;
+    }
+}
+
+1272. 删除区间
+
+https://leetcode.cn/problems/remove-interval/
+
+mid
+
+实数集合可以表示为若干不相交区间的并集，其中每个区间的形式为 [a, b)（左闭右开），表示满足 a <= x < b 的所有实数  x 的集合。如果某个区间 [a, b) 中包含实数 x ，则称实数 x 在集合中。
+给你一个 有序的 不相交区间列表 intervals 。intervals 表示一个实数集合，其中每一项 intervals[i] = [ai, bi] 都表示一个区间 [ai, bi) 。再给你一个要删除的区间 toBeRemoved 。
+返回 一组实数，该实数表示intervals 中 删除 了 toBeRemoved 的部分 。换句话说，返回实数集合，并满足集合中的每个实数 x 都在 intervals 中，但不在 toBeRemoved 中。你的答案应该是一个如上所述的 有序的 不相连的间隔列表 。
+
+来自 <https://leetcode.cn/problems/remove-interval/description/> 
+
+
+class Solution {
+    public List<List<Integer>> removeInterval(int[][] intervals, int[] toBeRemoved) {
+        List<List<Integer>> res=new ArrayList<>();
+        for(int[] interval:intervals){
+            if(interval[1]<toBeRemoved[0]||interval[0]>toBeRemoved[1]){
+                res.add(Arrays.asList(interval[0],interval[1]));
+            }else{
+                if(interval[0]<toBeRemoved[0]){
+                    res.add(Arrays.asList(interval[0],toBeRemoved[0]));
+                }
+                if(interval[1]>toBeRemoved[1]){
+                    res.add(Arrays.asList(toBeRemoved[1],interval[1]));
+                }
+            } 
+        }
+        return res;
+    }
+}
+
+2571. 将整数减少到零需要的最少操作数
+
+https://leetcode.cn/problems/minimum-operations-to-reduce-an-integer-to-0/
+
+
+
+
+
+class Solution {
+    public int minOperations(int n) {
+        int step=0;
+        while(n>0){
+            if((n&3)==3){
+                step++;
+                n++;
+            }else if((n&1)==1){
+                step++;
+            }
+            n=n>>1;
+        }
+        return step;
+    }
+}

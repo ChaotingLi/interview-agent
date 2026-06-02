@@ -1,0 +1,399 @@
+{
+  "category": "K8s高频面试题(腾讯云)",
+  "category_key": "k8s-tencent",
+  "url": "https://cloud.tencent.com.cn/developer/article/2503899",
+  "count": 42,
+  "questions": [
+    {
+      "question": "Kubernetes的核心组件有哪些，各自作用是什么？",
+      "answer": "Master节点组件：\nkube-apiserver\n：集群的控制入口，提供REST API接口。\nkube-scheduler\n：负责Pod调度，决定Pod运行在哪个节点上。\nkube-controller-manager\n：运行各种控制器，确保集群状态与期望状态一致。\netcd\n：分布式键值存储，保存集群所有配置信息。\nNode节点组件：\nkubelet\n：负责节点上的Pod生命周期管理。\nkube-proxy\n：负责实现服务(Service)负载均衡和网络代理。\n容器运行时\n（如Docker、containerd）：运行容器镜像的环境。",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "Service",
+        "etcd",
+        "kubelet",
+        "kube-proxy"
+      ]
+    },
+    {
+      "question": "Pod和Deployment的区别？",
+      "answer": "Pod\n：是Kubernetes最小的资源单位，一组容器的集合，生命周期短暂，可能随时被重建。\nDeployment\n：控制Pod副本的部署和管理，提供滚动升级、回滚等功能，确保应用的高可用性。",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "Deployment",
+        "容器"
+      ]
+    },
+    {
+      "question": "Service有哪些类型，分别适用于什么场景？",
+      "answer": "ClusterIP\n（默认）：在集群内访问服务，不对外暴露。\nNodePort\n：通过节点IP和静态端口对外暴露服务（适合测试或临时访问）。\nLoadBalancer\n：结合云服务提供商的负载均衡器，直接对外提供服务。\nExternalName\n：通过DNS别名映射到外部服务。",
+      "keywords": [
+        "Service",
+        "Node",
+        "集群"
+      ]
+    },
+    {
+      "question": "ConfigMap和Secret有什么区别？",
+      "answer": "ConfigMap\n：存储明文非敏感配置，如环境变量、配置文件等。\nSecret\n：存储加密的敏感信息，如密码、Token和证书。",
+      "keywords": [
+        "ConfigMap",
+        "Secret",
+        "存储"
+      ]
+    },
+    {
+      "question": "StatefulSet 和 Deployment 的主要区别是什么？",
+      "answer": "StatefulSet\n：用于有状态的服务，Pod具有稳定的标识（网络、存储），Pod启动和销毁严格按照顺序进行（如数据库）。\nDeployment\n：用于无状态应用，Pod可任意扩展、缩减，无严格顺序要求。",
+      "keywords": [
+        "Pod",
+        "Deployment",
+        "StatefulSet",
+        "网络",
+        "存储"
+      ]
+    },
+    {
+      "question": "什么是 Ingress，有哪些常用实现方式?",
+      "answer": "Ingress\n：提供集群外部到服务的HTTP/HTTPS访问的规则集合。\n常用实现方式：\nNGINX Ingress Controller\nTraefik\nHAProxy",
+      "keywords": [
+        "Ingress",
+        "集群"
+      ]
+    },
+    {
+      "question": "如何限制 Kubernetes 中 Pod 资源使用？",
+      "answer": "通过在Pod中定义\nresources\n字段的\nrequests\n（申请）和\nlimits\n（限制），如CPU、内存等，防止资源争用或失控。\n```\nresources:\nrequests:\ncpu: \"500m\"\nmemory: \"256Mi\"\nlimits:\ncpu: \"1\"\nmemory: \"512Mi\"\n```",
+      "keywords": [
+        "Kubernetes",
+        "Pod"
+      ]
+    },
+    {
+      "question": "Pod如何实现亲和性与反亲和性？",
+      "answer": "亲和性与反亲和性通过节点亲和性（NodeAffinity）和Pod亲和性（PodAffinity/PodAntiAffinity）实现。\n亲和性（Affinity）\n：允许Pod根据节点或其他Pod的特征调度在特定节点。\n反亲和性（Anti-affinity）\n：防止Pod被调度到具有特定特征的节点或与其他Pod位于同一节点。\n使用\nnodeAffinity\n指定Pod倾向于部署到特定节点，而PodAntiAffinity则避免多个相似Pod集中在同一节点上，增强容灾能力。",
+      "keywords": [
+        "Pod",
+        "调度",
+        "亲和性",
+        "Node"
+      ]
+    },
+    {
+      "question": "Kubernetes如何实现健康检查？",
+      "answer": "通过两种探针：\nLiveness Probe\n：检测容器是否存活，如失败则重启。\nReadiness Probe\n：检测容器是否准备好接收流量，如失败则不转发请求。",
+      "keywords": [
+        "Kubernetes",
+        "探针",
+        "容器"
+      ]
+    },
+    {
+      "question": "DaemonSet的典型应用场景是什么？",
+      "answer": "答案：\n日志收集代理（如Fluentd）\n节点监控Agent（如Node Exporter）\n网络组件（如CNI插件）\nDaemonSet确保每个节点运行一个Pod，通常用于基础设施服务。",
+      "keywords": [
+        "Pod",
+        "DaemonSet",
+        "网络",
+        "监控",
+        "日志",
+        "Node"
+      ]
+    },
+    {
+      "question": "Kubernetes的存储卷（Volume）有哪些常见类型？",
+      "answer": "答案：\nemptyDir\n：生命周期跟随Pod，仅适合临时存储。\nhostPath\n：挂载节点文件系统，可能有安全风险。\nPersistentVolumeClaim (PVC)\n：与PersistentVolume关联的持久化存储卷。\nconfigMap与secret\n：挂载配置或敏感数据。",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "ConfigMap",
+        "Secret",
+        "存储",
+        "PVC"
+      ]
+    },
+    {
+      "question": "Kubernetes Pod驱逐（Eviction）原因有哪些？",
+      "answer": "答案：\n节点资源不足（CPU/内存压力）\n节点维护（kubectl drain操作）\nPod违反QoS策略（超出内存limits）\n节点NotReady、宕机等异常状态",
+      "keywords": [
+        "Kubernetes",
+        "Pod"
+      ]
+    },
+    {
+      "question": "如何实现节点隔离（Pod不调度到某节点）？",
+      "answer": "答案：\n使用\nkubectl cordon\n标记节点为不可调度。\n使用\ntaint\n与\ntoleration\n实现节点级别Pod调度控制。\n```\nkubectl taint nodes node01 key=value:NoSchedule\n```",
+      "keywords": [
+        "Pod",
+        "调度",
+        "Node"
+      ]
+    },
+    {
+      "question": "Kubernetes的调度算法主要考虑哪些因素？",
+      "answer": "答案：\n节点资源充足性（CPU/内存）\n节点亲和性与反亲和性\n污点（taint）和容忍度（toleration）\n自定义调度策略（调度扩展器）",
+      "keywords": [
+        "Kubernetes",
+        "调度",
+        "亲和性"
+      ]
+    },
+    {
+      "question": "什么是Sidecar模式，举一个典型例子？",
+      "answer": "答案：\nSidecar是指在Pod中使用辅助容器，增强主容器功能。典型例子：Istio中Envoy代理作为Sidecar，实现流量管理、安全策略、监控等功能。",
+      "keywords": [
+        "Pod",
+        "安全",
+        "监控",
+        "容器"
+      ]
+    },
+    {
+      "question": "Kubernetes如何保证Secret的安全性？",
+      "answer": "答案：\nSecret以Base64编码存储在etcd中。\n生产环境中应启用etcd加密。\nRBAC限制访问Secret的权限。\n使用第三方密钥管理系统（如Vault）更安全。",
+      "keywords": [
+        "Kubernetes",
+        "Secret",
+        "etcd",
+        "存储",
+        "安全",
+        "RBAC"
+      ]
+    },
+    {
+      "question": "Kubernetes中QoS的三种类型有哪些？",
+      "answer": "答案：\nGuaranteed\n：设置相同的requests和limits，保证资源。\nBurstable\n：requests < limits，可能资源被限制或驱逐。\nBestEffort\n：没有设置requests和limits，资源最低保证。",
+      "keywords": [
+        "Kubernetes"
+      ]
+    },
+    {
+      "question": "Kubernetes如何实现扩容缩容（弹性伸缩）？",
+      "answer": "答案：\nPod级：Horizontal Pod Autoscaler (HPA)，根据CPU、内存等指标自动扩缩容。\n节点级：Cluster Autoscaler，根据资源不足自动增加或减少节点。",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "HPA"
+      ]
+    },
+    {
+      "question": "为什么要设置PodDisruptionBudget？",
+      "answer": "答案：\nPodDisruptionBudget定义允许同时不可用Pod的数量，用于保护应用高可用，避免维护或升级时服务中断。",
+      "keywords": [
+        "Pod"
+      ]
+    },
+    {
+      "question": "kube-proxy有哪些实现模式，各自优缺点？",
+      "answer": "答案：\nuserspace模式\n（已弃用）：性能低，转发开销大。\niptables模式\n（常用）：性能中等，规则复杂，容易扩展。\nipvs模式\n（推荐）：性能高，负载均衡功能更强。",
+      "keywords": [
+        "kube-proxy"
+      ]
+    },
+    {
+      "question": "Kubernetes资源配额（ResourceQuota）如何工作？",
+      "answer": "答案：\n通过ResourceQuota限制namespace内可申请资源的总量（CPU、内存、Pod数量），确保多租户环境的公平资源分配。",
+      "keywords": [
+        "Kubernetes",
+        "Pod"
+      ]
+    },
+    {
+      "question": "什么是Admission Controller，常用的有哪些？",
+      "answer": "答案：\nAdmission Controller在API Server接收请求时对资源进行准入检查，决定是否允许操作。\n常用的有：\nNamespaceLifecycle\nLimitRanger\nResourceQuota\nPodSecurityPolicy（已弃用，推荐OPA或Kyverno）\nValidatingAdmissionWebhook与MutatingAdmissionWebhook",
+      "keywords": [
+        "Pod"
+      ]
+    },
+    {
+      "question": "什么是Vertical Pod Autoscaler (VPA)，如何工作？",
+      "answer": "答案：\nVPA根据Pod历史资源使用情况自动调整Pod资源请求（CPU/内存）。当Pod重建时，以更合适的资源配置重启。",
+      "keywords": [
+        "Pod",
+        "VPA"
+      ]
+    },
+    {
+      "question": "如何排查Pod无法启动的问题？",
+      "answer": "答案：\n查看Pod事件：\n```\nkubectl describe pod <pod-name>\n```\n检查容器日志：\n```\nkubectl logs <pod-name> -c <container-name>\n```\n节点资源检查：\n```\nkubectl top nodes\n```\n节点状态检查：\n```\nkubectl get nodes\n```",
+      "keywords": [
+        "Pod",
+        "日志",
+        "容器",
+        "Node"
+      ]
+    },
+    {
+      "question": "Kubernetes网络策略（NetworkPolicy）如何实现Pod间通信控制？",
+      "answer": "答案：\nNetworkPolicy通过label选择Pod，基于Ingress/Egress规则定义允许或拒绝Pod间网络访问，配合网络插件（如Calico）实现网络隔离策略。\n示例：\n```\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\nname: deny-all\nspec:\npodSelector: {}\npolicyTypes:\n- Ingress\n- Egress\n```\n以上规则将禁止namespace内所有Pod的进出流量。",
+      "keywords": [
+        "Kubernetes",
+        "k8s",
+        "Pod",
+        "Ingress",
+        "网络"
+      ]
+    },
+    {
+      "question": "如何查看 Kubernetes 集群中的资源使用情况？",
+      "answer": "答案：\n可使用\nkubectl top\n命令：\n```\nkubectl top nodes # 节点资源\nkubectl top pods # Pod资源\n```\n需提前安装 Metrics Server 组件。",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "Node",
+        "集群"
+      ]
+    },
+    {
+      "question": "Kubernetes PVC 与 PV 的关系是什么？",
+      "answer": "答案：\nPV（PersistentVolume）\n：管理员提供的持久化存储资源。\nPVC（PersistentVolumeClaim）\n：用户对存储资源的申请，PVC绑定到合适的PV上供Pod使用。",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "存储",
+        "PVC"
+      ]
+    },
+    {
+      "question": "为什么不建议在生产环境中使用 latest 镜像标签？",
+      "answer": "答案：\nlatest标签不明确，难以跟踪版本。\nlatest镜像变化频繁，可能出现不可控的行为。\n影响滚动升级和回滚机制。",
+      "keywords": [
+        "镜像"
+      ]
+    },
+    {
+      "question": "Horizontal Pod Autoscaler (HPA) 基于什么指标扩缩容？",
+      "answer": "答案：\n默认基于CPU或内存，也可自定义指标（Custom Metrics）或外部指标（External Metrics）进行扩缩容，如队列长度或HTTP请求数。",
+      "keywords": [
+        "Pod",
+        "HPA"
+      ]
+    },
+    {
+      "question": "什么是 CSI（容器存储接口），有什么作用？",
+      "answer": "答案：\nCSI（Container Storage Interface）是一种标准接口，用于将各种存储系统连接到Kubernetes。通过CSI插件，用户可以使用任意外部存储系统，如Ceph、NFS、AWS EBS、阿里云盘等。",
+      "keywords": [
+        "Kubernetes",
+        "存储",
+        "容器"
+      ]
+    },
+    {
+      "question": "Kubernetes中，Pod资源限制超出时会发生什么？",
+      "answer": "答案：\n超过内存（limits）：Pod会被OOMKilled，容器自动重启。\n超过CPU（limits）：Pod被CPU限流（CPU被throttle），性能受限，但不会被驱逐或杀掉。",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "容器"
+      ]
+    },
+    {
+      "question": "Pod的状态（Pod Phase）有哪些？",
+      "answer": "答案：\nPod的状态（Pod Phase）通常包括以下几种：\nPending（等待中）\nPod已被创建，但尚未调度到节点上，或正在拉取镜像。\nRunning（运行中）\nPod已经成功调度到节点上，且所有容器都已创建并至少有一个容器处于运行状态。\nSucceeded（成功）\nPod中的所有容器都已成功执行并退出（容器状态为0），常见于一次性任务型Pod。\nFailed（失败）\nPod中的至少一个容器异常退出（非0退出码），或者启动过程中发生了严重错误。\nUnknown（未知）\nPod状态无法被Kubernetes节点准确报告，可能节点故障、网络中断或其他通讯异常所致。\nKubernetes中，\nimagePullPolicy",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "调度",
+        "网络",
+        "容器",
+        "镜像"
+      ]
+    },
+    {
+      "question": "有哪些可选值，意义是什么？",
+      "answer": "答案：\n在 Kubernetes 中，\nimagePullPolicy\n有以下三个可选值：\nAlways\nlatest\n标签镜像（默认策略）。\n镜像频繁更新，确保总能拉到最新版本。\n含义\n：每次启动容器时，总是尝试重新拉取镜像，即使本地已存在该镜像。\n适用场景\n：\nIfNotPresent\n使用固定版本号（例如：\nmyapp:v1.0.1\n）的镜像。\n降低镜像拉取频率，加速 Pod 启动。\n含义\n：只有当本地不存在指定镜像时才会去远程仓库拉取镜像。\n适用场景\n：\nNever\n离线环境或镜像提前加载到节点本地的情况。\n确保严格控制镜像来源，不允许从远程仓库获取。\n含义\n：永远不会主动去拉取镜像，必须使用本地已存在的镜像。\n适用场景\n：\n默认规则：\n当镜像标签为\nlatest\n时，默认值为：\nAlways\n。\n当镜像标签不是\nlatest\n时，默认值为：\nIfNotPresent\n。",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "容器",
+        "镜像"
+      ]
+    },
+    {
+      "question": "为什么生产环境中建议给Pod定义readinessProbe和livenessProbe？",
+      "answer": "答案：\nreadinessProbe：避免流量被转发到未就绪Pod。\nlivenessProbe：自动重启异常Pod，提高服务可用性。",
+      "keywords": [
+        "Pod"
+      ]
+    },
+    {
+      "question": "Kubernetes Pod 重启策略有哪些？",
+      "answer": "答案：\nAlways（默认）\n：容器异常退出后自动重启。\nOnFailure\n：容器异常退出时才重启，成功完成则不重启。\nNever\n：无论成功失败，容器退出后都不重启。",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "容器"
+      ]
+    },
+    {
+      "question": "Kubernetes容器探针（Probe）的三种探测方式是什么？",
+      "answer": "答案：\nExec\n：执行命令，成功返回0则探测成功。\nHTTPGet\n：通过HTTP请求健康检查。\nTCPSocket\n：通过TCP端口检查容器是否正常运行。",
+      "keywords": [
+        "Kubernetes",
+        "探针",
+        "容器"
+      ]
+    },
+    {
+      "question": "Kubernetes PersistentVolume的生命周期如何管理？",
+      "answer": "答案：\nProvisioning（创建）\n静态创建（Static Provisioning）\n管理员预先创建 PV，定义存储容量、访问模式和存储介质。\n动态创建（Dynamic Provisioning）\n用户提交 PVC (PersistentVolumeClaim) 时，动态创建 PV。\n需要使用 StorageClass 来定义存储配置和创建规则。\nBinding（绑定）\n当用户创建\nPersistentVolumeClaim (PVC)\n时，Kubernetes 会根据 PVC 指定的要求（容量、访问模式、存储类别）寻找合适的 PV 并绑定。\nPV 与 PVC 一旦绑定，进入\nBound\n状态，两者形成一对一绑定关系。\nUsing（使用）\nPV 绑定到 PVC 后，Pod 可通过 PVC 挂载并使用存储。\nPV 在\nBound\n状态期间持续提供存储服务。\nReleasing（释放）\n用户删除 PVC 后，对应的 PV 状态会变成\nReleased\n。\n此时数据依旧存在，但无法再被其他 PVC 使用，等待管理员处理。\nReclaiming（回收策略）\nPV 的回收策略（Reclaim Policy）决定 PV 被释放后的行为。可选的策略包括：\n策略\n说明\n场景举例\nRetain\n保留 PV 和其上的数据，管理员手动清理\n数据保护场景\nRecycle（已废弃）\n删除数据，清空 PV，回收再利用（K8s 1.23起已移除）\n已废弃，不再使用\nDelete\n删除 PV 和后端存储的数据\n临时数据或非关键场景\n推荐策略\n：\n对于关键数据或生产环境：使用\nRetain\n，数据由管理员人工处理。\n对于临时数据：使用\nDelete\n，PV 和数据会自动清理。",
+      "keywords": [
+        "Kubernetes",
+        "k8s",
+        "Pod",
+        "存储",
+        "PVC"
+      ]
+    },
+    {
+      "question": "解释一下Kubernetes中的ResourceQuota和LimitRange的区别？",
+      "answer": "ResourceQuota限制的是Namespace整体资源申请总量，LimitRange则限制单个Pod容器可申请的资源范围（如CPU、内存），以保证多租户环境下的资源公平分配。",
+      "keywords": [
+        "Kubernetes",
+        "Pod",
+        "容器"
+      ]
+    },
+    {
+      "question": "描述Kubernetes的RBAC授权原理？",
+      "answer": "RBAC通过Role定义资源操作权限，通过RoleBinding将权限绑定给用户或ServiceAccount。ClusterRole与ClusterRoleBinding用于跨Namespace的权限定义。",
+      "keywords": [
+        "Kubernetes",
+        "Service",
+        "RBAC"
+      ]
+    },
+    {
+      "question": "Ingress Controller如何实现请求路由与流量管理？",
+      "answer": "Ingress Controller接收Ingress资源定义的HTTP(S)规则，根据Host、路径（path）等将外部请求路由到不同的Service上。常用的Ingress Controller有NGINX、Traefik、HAProxy、Envoy等。",
+      "keywords": [
+        "Service",
+        "Ingress"
+      ]
+    },
+    {
+      "question": "Service Mesh与Ingress有什么区别？",
+      "answer": "Ingress仅实现外部到集群服务的HTTP(s)流量入口路由，Service Mesh则覆盖服务间通信，包括流量管理、服务发现、负载均衡、熔断、监控、认证等更全面的能力。",
+      "keywords": [
+        "Service",
+        "Ingress",
+        "监控",
+        "集群"
+      ]
+    },
+    {
+      "question": "什么是容器探针，分别解释Liveness、Readiness、Startup探针？",
+      "answer": "容器探针（Probe）是 Kubernetes 用于检测 Pod 内容器健康状态的机制，通过定期执行诊断操作来判断容器是否正常运行。\n\n1. Liveness Probe（存活探针）\n作用：探测容器是否存活。如果探针失败，kubelet 会杀掉容器并根据重启策略重新启动。\n场景：应用进入死锁状态无法恢复时，重启可以恢复服务。\n探测方式：\n- exec：在容器内执行命令，退出码为 0 表示成功\n- httpGet：对容器 IP 的指定端口和路径发起 HTTP GET 请求，2xx/3xx 表示成功\n- tcpSocket：对容器 IP 的指定端口尝试 TCP 连接，连接成功表示成功\n\n2. Readiness Probe（就绪探针）\n作用：探测容器是否准备好接收流量。如果探针失败，Service 不会将流量转发到该 Pod。\n场景：应用启动后需要加载配置、建立数据库连接等预热操作，就绪前不接受请求。\n与 Liveness 的区别：就绪探针失败不会重启容器，只是暂时摘除流量。\n\n3. Startup Probe（启动探针）\n作用：探测容器是否已启动完成。在启动探针成功之前，Liveness 和 Readiness 探针不会执行。\n场景：启动时间较长的应用（如加载大模型、初始化大量数据），避免在启动过程中被 Liveness 误判为失败而重启。\n注意：启动探针成功后不再执行，之后由 Liveness 探针接管。",
+      "keywords": [
+        "Kubernetes",
+        "探针",
+        "Liveness",
+        "Readiness",
+        "Startup",
+        "容器"
+      ]
+    }
+  ]
+}

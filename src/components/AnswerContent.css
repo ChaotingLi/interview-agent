@@ -1,0 +1,49 @@
+.answer-content {
+  text-align: left;
+  line-height: 1.6;
+}
+
+.answer-para {
+  color: #1f2328;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  margin: 0 0 12px 0;
+}
+
+.code-block {
+  margin: 12px 0;
+  padding: 16px;
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  overflow-x: auto;
+  text-align: left;
+  tab-size: 4;
+  -moz-tab-size: 4;
+}
+
+.code-block,
+.code-block code {
+  font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #1f2328;
+  white-space: pre;
+  word-wrap: normal;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.code-block::-webkit-scrollbar {
+  height: 6px;
+}
+
+.code-block::-webkit-scrollbar-track {
+  background: #eaeef2;
+  border-radius: 3px;
+}
+
+.code-block::-webkit-scrollbar-thumb {
+  background: #c1c7cd;
+  border-radius: 3px;
+}

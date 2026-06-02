@@ -1,0 +1,113 @@
+{
+  "category": "12. Go代码面试题",
+  "category_key": "go-code",
+  "url": "https://www.xiaolincoding.com/interview/golang.html",
+  "count": 9,
+  "questions": [
+    {
+      "question": "开启100个协程，顺序打印1-1000，且保证协程号1的，打印尾数为1的数字",
+      "answer": "```\n// 同时开启100个协程(分别为1号协程 2号协程 ... 100号协程，\n// 1号协程只打印尾数为1的数字，2号协程只打印尾数为2的数，\n// 以此类推)，请顺序打印1-1000整数以及对应的协程号；\n\nfunc main() {\ns := make(chan struct{})\n//通过map的key来保证协程的顺序\nm := make(map[int]chan int, 100)\n//填充map,初始化channel\nfor i := 1; i <= 100; i++ {\nm[i] = make(chan int)\n}\n//开启100个协程，死循环打印\n//go func() { 这个协程不加也可以的\nfor i := 1; i <= 100; i++ {\ngo func(id int) {\nfor {\nnum := <-m[id]\nfmt.Println(num)\ns <- struct{}{}\n}\n}(i)\n}\n//}()\n//循环1-1000，并把值传递给匹配的map\n//然后通过s限制循序打印\nfor i := 1; i <= 1000; i++ {\nid := i % 100\nif id == 0 {\nid = 100\n}\nm[id] <- i\n//通过s这个来控制打印顺序。每次遍历一次i\n//都通过s阻塞协程的打印，最后打印完毕\n<-s\n}\n\ntime.Sleep(10 * time.Second)\n}\n```",
+      "keywords": [
+        "协程",
+        "map",
+        "channel",
+        "struct",
+        "make",
+        "Go"
+      ]
+    },
+    {
+      "question": "三个goroutinue交替打印abc 10次",
+      "answer": "```\npackage main\n\nimport (\n\"fmt\"\n\"sync\"\n)\n\nfunc main() {\n// 定义3个channel\nch1 := make(chan struct{})\nch2 := make(chan struct{})\nch3 := make(chan struct{})\nvar wg sync.WaitGroup\nwg.Add(3)\n// 打印a\ngo func() {\ndefer wg.Done()\nfor i := 0; i < 10; i++ {\n<-ch1\nfmt.Println(\"a\")\nch2 <- struct{}{}\n}\n// 第10次的时候，打印c的goroutine写入了ch1\n// 为了防止阻塞，要消费以下ch1\n<-ch1\n}()\n// 打印b\ngo func() {\ndefer wg.Done()\nfor i := 0; i < 10; i++ {\n<-ch2\nfmt.Println(\"b\")\nch3 <- struct{}{}\n}\n}()\n// 打印c\ngo func() {\ndefer wg.Done()\nfor i := 0; i < 10; i++ {\n<-ch3\nfmt.Println(\"c\")\nch1 <- struct{}{}\n}\n}()\n// 启动\nch1 <- struct{}{}\nwg.Wait()\nclose(ch1)\nclose(ch2)\nclose(ch3)\nfmt.Println(\"end\")\n}\n```",
+      "keywords": [
+        "goroutine",
+        "channel",
+        "sync",
+        "defer",
+        "WaitGroup",
+        "struct"
+      ]
+    },
+    {
+      "question": "用不超过10个goroutine不重复的打印slice中的100个元素",
+      "answer": "```\npackage main\n\nimport (\n\"fmt\"\n\"sync\"\n)\n\n// 用不超过10个goroutine不重复的打印slice中的100个元素\n// 容量为10的有缓冲channel实现\n// 每次启动10个，累计启动100个goroutine,且无序打印\nfunc main() {\nvar wg sync.WaitGroup\n// 创建切片\nss := make([]int, 100)\nfor i := 0; i < 100; i++ {\nss[i] = i\n}\nch := make(chan struct{}, 10)\nfor i := 0; i < 100; i++ {\nwg.Add(1)\nch <- struct{}{}\n// 写10个就阻塞了，此时goroutine中打印\ngo func(idx int) {\ndefer wg.Done()\nfmt.Printf(\"val: %d \\n\", ss[idx])\n// 打印结束，从缓冲channel中删除一个\n<-ch\n}(i)\n\n}\nwg.Wait()\n// 关闭channel\nclose(ch)\nfmt.Println(\"end\")\n}\n\n// 用不超过10个goroutine不重复的打印slice中的100个元素\n// 创建10个无缓冲channel和10个goroutine\n// 固定10个goroutine,且顺序打印\nfunc test9() {\nvar wg sync.WaitGroup\n// 创建切片\nss := make([]int, 100)\nfor i := 0; i < 100; i++ {\nss[i] = i\n}\n// 创建channel和goroutine\nhashMap := make(map[int]chan int)\nsort := make(chan struct{})\nfor i := 0; i < 10; i++ {\nhashMap[i] = make(chan int)\nwg.Add(1)\ngo func(idx int) {\ndefer wg.Done()\nfor val := range hashMap[idx] {\nfmt.Printf(\"go id: %d, val: %d \\n\", idx, val)\nsort <- struct{}{}\n}\n}(i)\n}\n// 循环切片，对10取模，找到对应channel的key，写入值\nfor _, v := range ss {\nid := v % 10\nhashMap[id] <- v\n// 有序\n<-sort\n}\n// 循环结束关闭channel,删除map的key\nfor k, _ := range hashMap {\nclose(hashMap[k])\ndelete(hashMap, k)\n}\nwg.Wait()\nclose(sort)\nfmt.Println(\"end\")\n}\n```",
+      "keywords": [
+        "goroutine",
+        "slice",
+        "切片",
+        "map",
+        "channel",
+        "sync"
+      ]
+    },
+    {
+      "question": "两个协程交替打印奇偶数",
+      "answer": "```\npackage main\n\nimport (\n\"fmt\"\n\"time\"\n)\n\nfunc main() {\n//golang交替打印奇偶数\n//交替打印，可以通过channel来实现\nchan1 := make(chan struct{})\n//偶数\ngo func() {\nfor i := 0; i < 10; i++ {\nchan1 <- struct{}{}\nif i%2 == 0 {\nfmt.Println(\"打印偶数:\", i)\n}\n}\n}()\n//奇数\ngo func() {\nfor i := 0; i < 10; i++ {\n<-chan1\nif i%2 == 1 {\nfmt.Println(\"打印奇数数:\", i)\n}\n}\n}()\n//阻塞\nselect {\ncase <-time.After(time.Second * 10):\n}\n}\n```",
+      "keywords": [
+        "channel",
+        "select",
+        "struct",
+        "make",
+        "Golang",
+        "Go"
+      ]
+    },
+    {
+      "question": "用单个channel实现0,1的交替打印",
+      "answer": "```\npackage main\n\nimport (\n\"fmt\"\n\"time\"\n)\n\nfunc main() {\nmsg := make(chan struct{})\ngo func() {\nfor {\n<-msg\nfmt.Println(\"0\")\nmsg <- struct{}{}\n}\n}()\ngo func() {\nfor {\n<-msg\nfmt.Println(\"1\")\nmsg <- struct{}{}\n}\n}()\nmsg <- struct{}{}\ntime.Sleep(3 * time.Minute)\n\n}\n```",
+      "keywords": [
+        "struct",
+        "make",
+        "Go"
+      ]
+    },
+    {
+      "question": "sync.Cond实现多生产者多消费者",
+      "answer": "```\npackage main\n\nimport (\n\"context\"\n\"fmt\"\n\"math/rand\"\n\"sync\"\n\"time\"\n)\n\nfunc main() {\nvar wg sync.WaitGroup\nvar cond sync.Cond\ncond.L = new(sync.Mutex)\nmsgCh := make(chan int, 5)\nctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)\ndefer cancel()\nrand.Seed(time.Now().UnixNano())\n\n// 生产者\nproducer := func(ctx context.Context, out chan<- int, idx int) {\ndefer wg.Done()\nfor {\nselect {\ncase <-ctx.Done():\n// 每次生产者退出，都唤醒一个消费者处理，防止最后有消费者线程死锁\n// 生产者比消费者多，所以cond.Signal()就可以。不然的话建议Broadcast()\ncond.Broadcast()\nfmt.Println(\"producer finished\")\nreturn\ndefault:\ncond.L.Lock()\nfor len(msgCh) == 5 {\ncond.Wait()\n}\nnum := rand.Intn(500)\nout <- num\nfmt.Printf(\"producer: %d, msg: %d\\n\", idx, num)\ncond.Signal()\ncond.L.Unlock()\n}\n}\n}\n\n// 消费者\nconsumer := func(ctx context.Context, in <-chan int, idx int) {\ndefer wg.Done()\nfor {\nselect {\ncase <-ctx.Done():\n// 消费者可以选择继续消费直到channel为空\nfor len(msgCh) > 0 {\nselect {\ncase num := <-in:\nfmt.Printf(\"consumer %d, msg: %d\\n\", idx, num)\ndefault:\n// 如果channel已经空了，跳出循环\nbreak\n}\n}\nfmt.Println(\"consumer finished\")\nreturn\ndefault:\ncond.L.Lock()\nfor len(msgCh) == 0 {\ncond.Wait()\n}\nnum := <-in\nfmt.Printf(\"consumer %d, msg: %d\\n\", idx, num)\ncond.Signal()\ncond.L.Unlock()\n}\n}\n}\n\n// 启动生产者和消费者\nfor i := 0; i < 5; i++ {\nwg.Add(1)\ngo producer(ctx, msgCh, i+1)\n}\nfor i := 0; i < 3; i++ {\nwg.Add(1)\ngo consumer(ctx, msgCh, i+1)\n}\n\n// 模拟程序运行一段时间\nwg.Wait()\nclose(msgCh)\nfmt.Println(\"all finished\")\n}\n```",
+      "keywords": [
+        "GC",
+        "channel",
+        "锁",
+        "Mutex",
+        "sync",
+        "context"
+      ]
+    },
+    {
+      "question": "使用go实现1000个并发控制并设置执行超时时间1秒",
+      "answer": "```\npackage main\n\nimport (\n\"context\"\n\"fmt\"\n\"sync\"\n\"time\"\n)\n\nfunc main() {\n// 创建 1000 个协程，并且进行打印\n// 总共超时时间 1s，1s 没执行完就超时，使用 ctx 进行控制\n\n// 定义任务 channel\ntasks := make(chan int, 1000)\n// 定义 ctx\nctx, cancel := context.WithTimeout(context.Background(), 1*time.Second)\ndefer cancel()\nvar wg sync.WaitGroup\n\n// 启动 1000 个协程\nfor i := 0; i < 1000; i++ {\nwg.Add(1)\ntasks <- i\ngo func(id int) {\ndefer wg.Done()\nselect {\ncase <-ctx.Done():\nreturn\ndefault:\nfmt.Printf(\"goroutine id: %d\\n\", id)\n}\n}(i)\n}\n\n<-ctx.Done()\nfmt.Println(\"exec done\")\nclose(tasks)\nwg.Wait()\nfmt.Println(\"finish\")\n}\n```",
+      "keywords": [
+        "协程",
+        "goroutine",
+        "channel",
+        "sync",
+        "context",
+        "defer"
+      ]
+    },
+    {
+      "question": "使用两个Goroutine，向标准输出中按顺序按顺序交替打出字母与数字，输出是a1b2c3",
+      "answer": "```\npackage main\n\nimport (\n\"fmt\"\n\"sync\"\n)\n\nfunc main() {\n// 定义两个channel，一个打印数字，一个打印字母\nnumCh := make(chan struct{})\nstrCh := make(chan struct{})\nvar wg sync.WaitGroup\nwg.Add(2)\n// 打印字符\ngo func() {\ndefer wg.Done()\nfor i := 'a'; i <= 'z'; i++ {\nfmt.Println(string(i))\n// 通知打印数字\nnumCh <- struct{}{}\n// 阻塞等待打印字母\n<-strCh\n}\n}()\n// 打印字母\ngo func() {\ndefer wg.Done()\nfor i := 1; i <= 26; i++ {\n<-numCh\nfmt.Println(i)\n// 通知打印字母\nstrCh <- struct{}{}\n}\n}()\nwg.Wait()\nfmt.Println(\"finished\")\n}\n```",
+      "keywords": [
+        "channel",
+        "sync",
+        "defer",
+        "WaitGroup",
+        "string",
+        "struct"
+      ]
+    },
+    {
+      "question": "编写一个程序限制10个goroutine执行，每执行完一个goroutine就放一个新的goroutine进来",
+      "answer": "```\npackage main\n\nimport (\n\"fmt\"\n\"sync\"\n)\n\n// 编写一个程序限制10个goroutine执行，每执行完一个goroutine就放一个新的goroutine进来\nfunc main() {\nvar wg sync.WaitGroup\nch := make(chan struct{}, 10)\nfor i := 0; i < 20; i++ {\nwg.Add(1)\nch <- struct{}{}\ngo func(id int) {\ndefer wg.Done()\nfmt.Println(\"id: %d\", id)\n<-ch\n}(i)\n}\nwg.Wait()\n\n}\n```\n最新的图解文章都在公众号首发，别忘记关注哦！！如果你想加入百人技术交流群，扫码下方二维码回复「加群」。\n阅读全文 ←\nC++面试题 MySQL面试题\n→ 评论\nPowered by GitHub\n& Vssue\n使用 GitHub 帐号登录后发表评论 使用 GitHub 帐号登录后发表评论\n使用 GitHub 登录 登录后查看评论\n目录 侧边栏\n夜间 技术群\n关注小林的公众号，回复 「加群」\n，拉你进百人技术交流群 公众号：小林coding\n做项目 训练营\nAI面试 面试鸭\n做简历 PDF下载\n赞赏我 上一篇\n下一篇",
+      "keywords": [
+        "goroutine",
+        "sync",
+        "defer",
+        "WaitGroup",
+        "struct",
+        "make"
+      ]
+    }
+  ]
+}

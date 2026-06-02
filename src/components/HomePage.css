@@ -1,0 +1,140 @@
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f6f8fa;
+}
+
+/* Header */
+.home-header {
+  background: #24292f;
+  color: #fff;
+  padding: 40px 24px 48px;
+  text-align: center;
+}
+
+.home-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 600px;
+  margin: 0 auto 16px;
+}
+
+.home-header-top h1 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.home-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-user {
+  color: #8b949e;
+  font-size: 0.85rem;
+}
+
+.home-logout-btn {
+  padding: 3px 12px;
+  font-size: 0.8rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  background: transparent;
+  color: #c9d1d9;
+  cursor: pointer;
+}
+
+.home-logout-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.home-header p {
+  color: #8b949e;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Cards */
+.home-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px;
+  margin-top: -24px;
+}
+
+.home-cards {
+  display: flex;
+  gap: 16px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.home-card {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 32px 24px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.interview-card:hover {
+  border-color: #2da44e;
+}
+
+.learn-card:hover {
+  border-color: #0969da;
+}
+
+.home-card-icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+}
+
+.home-card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #1f2328;
+  margin-bottom: 8px;
+}
+
+.home-card-desc {
+  font-size: 0.85rem;
+  color: #656d76;
+  line-height: 1.5;
+}
+
+/* Profile button */
+.home-profile-btn {
+  margin-top: 24px;
+  padding: 10px 32px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #1f2328;
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.home-profile-btn:hover {
+  background: #f6f8fa;
+  border-color: #0969da;
+}
