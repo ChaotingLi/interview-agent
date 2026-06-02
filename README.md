@@ -1,73 +1,149 @@
-# React + TypeScript + Vite
+# 面试了么
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AI 驱动的模拟面试练习平台，支持多岗位、多分类的面试题库，提供语音答题、AI 评分、学习进度追踪、题目收藏等功能。
 
-Currently, two official plugins are available:
+## 功能特性
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **多岗位支持**：Java 工程师、Go 工程师、LeetCode 算法、DevOps 工程师
+- **面试模式**：随机抽题 + 语音输入 + AI 即时评分反馈
+- **学习模式**：浏览题库，查看参考答案与解题思路
+- **进度追踪**：记录已学题目，支持按分类查看学习百分比
+- **题目收藏**：收藏题目统一管理，跨设备同步
+- **用户系统**：邮箱注册登录，Supabase 云端持久化
+- **液态玻璃主题**：可切换的现代化 UI 主题
+- **代码高亮**：Java、Go 代码块语法着色，等宽字体展示
 
-## React Compiler
+## 题库概览
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| 岗位 | 分类数 | 题目数 |
+|------|--------|--------|
+| Java 工程师 | 12 | 560+ |
+| Go 工程师 | 12 | 113 |
+| LeetCode | 2 | 119 |
+| DevOps 工程师 | 2 | 117 |
 
-## Expanding the ESLint configuration
+涵盖 Java 基础、JVM、并发编程、MySQL、Redis、Spring、微服务、Go 并发、GMP 调度、Docker、Kubernetes、LeetCode Hot 100 等高频考点。
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 技术栈
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| 层级 | 技术 |
+|------|------|
+| 前端框架 | React 19 + TypeScript |
+| 构建工具 | Vite 8 |
+| 桌面端 | Tauri 2（可选） |
+| 后端服务 | Supabase（认证 + 数据持久化） |
+| 语音识别 | Web Speech API |
+| 样式 | CSS（无框架）+ 液态玻璃主题 |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 快速开始
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npm run dev
+
+# 构建生产版本
+npm run build
+
+# 预览生产版本
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 环境变量
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+创建 `.env` 文件，配置 Supabase：
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+### Supabase 数据库
+
+需要创建以下表：
+
+```sql
+-- 学习进度
+CREATE TABLE learning_progress (
+  id SERIAL PRIMARY KEY,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+  category_key TEXT NOT NULL,
+  question_index INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(user_id, category_key, question_index)
+);
+
+-- 题目收藏
+CREATE TABLE favorites (
+  id SERIAL PRIMARY KEY,
+  user_id UUID REFERENCES auth.users(id) ON DELETE CASCADE NOT NULL,
+  category_key TEXT NOT NULL,
+  question_index INTEGER NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  UNIQUE(user_id, category_key, question_index)
+);
+
+-- 启用行级安全
+ALTER TABLE learning_progress ENABLE ROW LEVEL SECURITY;
+ALTER TABLE favorites ENABLE ROW LEVEL SECURITY;
+
+-- 用户数据隔离策略
+CREATE POLICY "Users own progress" ON learning_progress FOR ALL USING (auth.uid() = user_id);
+CREATE POLICY "Users own favorites" ON favorites FOR ALL USING (auth.uid() = user_id);
+```
+
+## 部署
+
+### 静态部署（推荐）
+
+```bash
+npm run build
+# 将 dist/ 目录部署到任意静态服务器
+# 注意：需要配置 SPA 回退规则，所有路由指向 index.html
+```
+
+### Nginx 配置
+
+```nginx
+server {
+    listen 80;
+    server_name your-domain.com;
+    root /var/www/interview-agent/dist;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
+### pm2 部署
+
+```bash
+npm run build
+pm2 start "npx vite preview --host 0.0.0.0 --port 80" --name interview-agent
+pm2 save
+pm2 startup
+```
+
+## 项目结构
+
+```
+src/
+  components/    # 页面组件（HomePage、InterviewPage、ProfilePage、LoginPage）
+  hooks/         # 自定义 Hook（useAuth、useFavorites、useLearningProgress）
+  lib/           # Supabase 客户端
+  themes/        # 液态玻璃主题
+  types/         # TypeScript 类型定义
+  utils/         # 数据加载器
+public/
+  data/          # 题库 JSON 数据
+scripts/         # 数据爬取脚本
+data/            # 题库源数据
+```
+
+## License
+
+MIT
